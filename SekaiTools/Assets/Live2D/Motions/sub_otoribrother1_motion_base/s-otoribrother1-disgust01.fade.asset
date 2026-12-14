@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f1ee1adc36a8a04a8d7c42ac5d6bc27, type: 3}
   m_Name: s-otoribrother1-disgust01.fade
   m_EditorClassIdentifier: 
-  MotionName: s-otoribrother1-disgust01
-  FadeInTime: 0.5
-  FadeOutTime: 0.5
+  MotionName: Assets/Live2D/Motions/sub_otoribrother2_motion_base/s-otoribrother1-disgust01.motion3.json
+  FadeInTime: 1
+  FadeOutTime: 1
   ParameterIds:
   - ParamAngleX
   - ParamAngleY
@@ -30,8 +30,8 @@ MonoBehaviour:
   - ParamArmR2
   - ParamArmR3
   - ParamShoulderL
-  - ParamArmL1
-  - ParamArmL2
+  - ParamBreath
+  - ParamUpperBody
   - ParamArmL3
   - ParamBreath
   - ParamLegLZ
@@ -134,15 +134,15 @@ MonoBehaviour:
       time: 0.667
       value: -13
       inSlope: -19.490255
-      outSlope: 26.58662
+      outSlope: 42.881645
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
       time: 1.25
-      value: 2.5
-      inSlope: 26.58662
+      value: 12
+      inSlope: 42.881645
       outSlope: 0
       tangentMode: 0
       weightedMode: 0
@@ -150,7 +150,7 @@ MonoBehaviour:
       outWeight: 0
     - serializedVersion: 3
       time: 1.967
-      value: 2.5
+      value: 12
       inSlope: Infinity
       outSlope: 0
       tangentMode: 0
@@ -357,15 +357,15 @@ MonoBehaviour:
       time: 0.4
       value: -1
       inSlope: -2.5
-      outSlope: 0
+      outSlope: 1.4641289
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 0.833
-      value: -1
-      inSlope: Infinity
+      time: 1.083
+      value: 0
+      inSlope: 1.4641289
       outSlope: 0
       tangentMode: 0
       weightedMode: 0
@@ -373,7 +373,7 @@ MonoBehaviour:
       outWeight: 0
     - serializedVersion: 3
       time: 1.967
-      value: -1
+      value: 0
       inSlope: Infinity
       outSlope: 0
       tangentMode: 0
@@ -389,15 +389,15 @@ MonoBehaviour:
       time: 0
       value: 2
       inSlope: 0
-      outSlope: 2.4009604
+      outSlope: 1.8467221
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 0.833
+      time: 1.083
       value: 4
-      inSlope: 2.4009604
+      inSlope: 1.8467221
       outSlope: 0
       tangentMode: 0
       weightedMode: 0
@@ -626,15 +626,6 @@ MonoBehaviour:
       time: 0
       value: 0
       inSlope: 0
-      outSlope: 13.539651
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 0.517
-      value: 7
-      inSlope: 13.539651
       outSlope: 0
       tangentMode: 0
       weightedMode: 0
@@ -642,8 +633,8 @@ MonoBehaviour:
       outWeight: 0
     - serializedVersion: 3
       time: 1.967
-      value: 7
-      inSlope: Infinity
+      value: 0
+      inSlope: 0
       outSlope: 0
       tangentMode: 0
       weightedMode: 0
@@ -658,24 +649,6 @@ MonoBehaviour:
       time: 0
       value: 0
       inSlope: 0
-      outSlope: -22.92769
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 0.567
-      value: -13
-      inSlope: -22.92769
-      outSlope: 11.71303
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1.25
-      value: -5
-      inSlope: 11.71303
       outSlope: 0
       tangentMode: 0
       weightedMode: 0
@@ -683,8 +656,8 @@ MonoBehaviour:
       outWeight: 0
     - serializedVersion: 3
       time: 1.967
-      value: -5
-      inSlope: Infinity
+      value: 0
+      inSlope: 0
       outSlope: 0
       tangentMode: 0
       weightedMode: 0

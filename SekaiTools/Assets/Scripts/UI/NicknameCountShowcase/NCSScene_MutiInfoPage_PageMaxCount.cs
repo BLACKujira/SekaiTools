@@ -1,7 +1,5 @@
-﻿using SekaiTools.Count;
-using SekaiTools.DecompiledClass;
+using SekaiTools.Count;
 using UnityEngine;
-using UnityEngine.Networking.Types;
 using UnityEngine.UI;
 
 namespace SekaiTools.UI.NicknameCountShowcase

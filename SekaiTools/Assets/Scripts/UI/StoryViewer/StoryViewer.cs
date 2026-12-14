@@ -1,10 +1,8 @@
 using SekaiTools.Count;
-using SekaiTools.UI.NCEWindow;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using UnityEngine.Networking.Types;
 using UnityEngine.UI;
 
 namespace SekaiTools.UI.StoryViewer
@@ -29,7 +27,7 @@ namespace SekaiTools.UI.StoryViewer
         {
             this.storyManager = storyManager;
             if (lblStoryName != null) lblStoryName.text = storyManager.description;
-            if (lblPublishedAt != null) lblPublishedAt.text = $"¾çÇé¿ªÊ¼Ê±¼ä {storyManager.PublishedAt}";
+            if (lblPublishedAt != null) lblPublishedAt.text = $"å‰§æƒ…å¼€å§‹æ—¶é—´ {storyManager.PublishedAt}";
             Refresh();
         }
 

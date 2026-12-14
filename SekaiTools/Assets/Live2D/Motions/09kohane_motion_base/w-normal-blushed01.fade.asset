@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f1ee1adc36a8a04a8d7c42ac5d6bc27, type: 3}
   m_Name: w-normal-blushed01.fade
   m_EditorClassIdentifier: 
-  MotionName: w-normal-blushed01
-  FadeInTime: 0.5
-  FadeOutTime: 0.5
+  MotionName: Assets/Live2D/Motions/21miku_motion_base/w-normal-blushed01.motion3.json
+  FadeInTime: 1
+  FadeOutTime: 1
   ParameterIds:
   - ParamPositionX
   - ParamAngleX
@@ -31,6 +31,7 @@ MonoBehaviour:
   - ParamArmR2
   - ParamArmR3
   - ParamArmR5
+  - ParamArmR7
   - ParamArmR8
   - ParamFingerR
   - ParamShoulderL
@@ -50,7 +51,6 @@ MonoBehaviour:
   - ParamBreath
   - ParamArmR4
   - ParamArmR6
-  - ParamArmR7
   - ParamArmR9
   - ParamHandRA
   - ParamHandRB
@@ -697,9 +697,41 @@ MonoBehaviour:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 5
+      value: -5
       inSlope: 0
-      outSlope: 3.051882
+      outSlope: -9.592326
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.417
+      value: -9
+      inSlope: -9.592326
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 2.433
+      value: -9
+      inSlope: Infinity
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  - serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 18
+      inSlope: 0
+      outSlope: -10.17294
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
@@ -707,7 +739,7 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0.983
       value: 8
-      inSlope: 3.051882
+      inSlope: -10.17294
       outSlope: 0
       tangentMode: 0
       weightedMode: 0
@@ -1359,29 +1391,6 @@ MonoBehaviour:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 5
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 2.433
-      value: 5
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  - serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
       value: 0
       inSlope: 0
       outSlope: 0
@@ -1681,7 +1690,7 @@ MonoBehaviour:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 5
+      value: -10
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -1690,7 +1699,7 @@ MonoBehaviour:
       outWeight: 0
     - serializedVersion: 3
       time: 2.433
-      value: 5
+      value: -10
       inSlope: 0
       outSlope: 0
       tangentMode: 0
