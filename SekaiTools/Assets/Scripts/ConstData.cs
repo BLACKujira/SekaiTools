@@ -1,4 +1,4 @@
-﻿using SekaiTools.DecompiledClass;
+using SekaiTools.DecompiledClass;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -652,7 +652,7 @@ namespace SekaiTools
     { none,first, second }
 
     public enum StoryType
-    { UnitStory, EventStory, CardStory, MapTalk, LiveTalk, OtherStory, SystemVoice }
+    { UnitStory, EventStory, CardStory, MapTalk, LiveTalk, OtherStory, SystemVoice, MySekaiTalk }
 
     public interface IAudioFileReference
     {
