@@ -1,4 +1,4 @@
-﻿using SekaiTools.DecompiledClass;
+using SekaiTools.DecompiledClass;
 using System;
 using System.Collections.Generic;
 
@@ -17,9 +17,15 @@ namespace SekaiTools.Count
         public override BaseTalkData[] GetTalkDatas()
         {
             List<BaseTalkData> baseTalkDatas = new List<BaseTalkData>();
-            for (int i = 0; i < scenarioSceneData.TalkData.Length; i++)
+            if (scenarioSceneData.Snippets == null || scenarioSceneData.TalkData == null) return baseTalkDatas.ToArray();
+
+            for (int i = 0; i < scenarioSceneData.Snippets.Length; i++)
             {
-                ScenarioSnippetTalk scenarioSnippetTalk = scenarioSceneData.TalkData[i];
+                ScenarioSnippet scenarioSnippet = scenarioSceneData.Snippets[i];
+                if (scenarioSnippet.Action != ScenarioSnippet.ActionType.Talk) continue;
+                if (scenarioSnippet.ReferenceIndex < 0 || scenarioSnippet.ReferenceIndex >= scenarioSceneData.TalkData.Length) continue;
+
+                ScenarioSnippetTalk scenarioSnippetTalk = scenarioSceneData.TalkData[scenarioSnippet.ReferenceIndex];
                 BaseTalkData baseTalkData = new BaseTalkData();
                 baseTalkData.referenceIndex = i;
                 int characterId = ConstData.GetCharacterId_Scenario(scenarioSnippetTalk);
@@ -29,25 +35,31 @@ namespace SekaiTools.Count
                 baseTalkDatas.Add(baseTalkData);
             }
 
-            //TODO 按 Snippets 排序
-
             return baseTalkDatas.ToArray();
         }
 
         public override TalkDataWithNicknameCount[] GetTalkDatasWithNicknameCount()
         {
             List<TalkDataWithNicknameCount> talkDatas = new List<TalkDataWithNicknameCount>();
-            for (int i = 0; i < scenarioSceneData.TalkData.Length; i++)
+            if (scenarioSceneData.Snippets == null || scenarioSceneData.TalkData == null) return talkDatas.ToArray();
+
+            Dictionary<int, TalkDataWithNicknameCount> talkDataDictionary = new Dictionary<int, TalkDataWithNicknameCount>();
+            for (int i = 0; i < scenarioSceneData.Snippets.Length; i++)
             {
-                ScenarioSnippetTalk scenarioSnippetTalk = scenarioSceneData.TalkData[i];
+                ScenarioSnippet scenarioSnippet = scenarioSceneData.Snippets[i];
+                if (scenarioSnippet.Action != ScenarioSnippet.ActionType.Talk) continue;
+                if (scenarioSnippet.ReferenceIndex < 0 || scenarioSnippet.ReferenceIndex >= scenarioSceneData.TalkData.Length) continue;
+
+                ScenarioSnippetTalk scenarioSnippetTalk = scenarioSceneData.TalkData[scenarioSnippet.ReferenceIndex];
                 TalkDataWithNicknameCount talkData = new TalkDataWithNicknameCount();
                 talkData.referenceIndex = i;
+                talkData.markedCharacterIds = new List<int>();
                 int characterId;
-                int character2dId = scenarioSnippetTalk.TalkCharacters[0].Character2dId;
-                if (scenarioSnippetTalk.TalkCharacters.Length <= 0 || character2dId == 0)
+                if (scenarioSnippetTalk.TalkCharacters.Length <= 0 || scenarioSnippetTalk.TalkCharacters[0].Character2dId == 0)
                     characterId = ConstData.NamaeToId(scenarioSnippetTalk.WindowDisplayName);
                 else
                 {
+                    int character2dId = scenarioSnippetTalk.TalkCharacters[0].Character2dId;
                     characterId = ConstData.MergeVirtualSinger(character2dId);
                     characterId = characterId > 0 && characterId < 27 ? characterId : 0;
                 }
@@ -55,7 +67,7 @@ namespace SekaiTools.Count
                 talkData.characterId = characterId;
                 talkData.serif = scenarioSnippetTalk.Body;
                 talkDatas.Add(talkData);
-
+                talkDataDictionary[talkData.referenceIndex] = talkData;
             }
 
             for (int i = 1; i < 27; i++)
@@ -64,12 +76,11 @@ namespace SekaiTools.Count
                 {
                     foreach (var index in this[i, j].matchedIndexes)
                     {
-                        talkDatas[index].markedCharacterIds.Add(j);
+                        if (talkDataDictionary.TryGetValue(index, out TalkDataWithNicknameCount talkData))
+                            talkData.markedCharacterIds.Add(j);
                     }
                 }
             }
-
-            //TODO 按 Snippets 排序
 
             return talkDatas.ToArray();
         }

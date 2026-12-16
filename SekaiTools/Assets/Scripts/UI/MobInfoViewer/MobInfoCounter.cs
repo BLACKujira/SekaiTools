@@ -1,4 +1,4 @@
-﻿using SekaiTools.DecompiledClass;
+using SekaiTools.DecompiledClass;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -98,15 +98,21 @@ namespace SekaiTools.UI
 
         void CountNicknames_ScenarioSceneData(StoryManager_Scenario storyManager)
         {
-            for (int i = 0; i < storyManager.storyData.TalkData.Length; i++)
+            if (storyManager.storyData.Snippets == null || storyManager.storyData.TalkData == null) return;
+
+            for (int i = 0; i < storyManager.storyData.Snippets.Length; i++)
             {
-                CountNicknames_ScenarioSnippet(storyManager, i);
+                ScenarioSnippet scenarioSnippet = storyManager.storyData.Snippets[i];
+                if (scenarioSnippet.Action != ScenarioSnippet.ActionType.Talk) continue;
+                if (scenarioSnippet.ReferenceIndex < 0 || scenarioSnippet.ReferenceIndex >= storyManager.storyData.TalkData.Length) continue;
+
+                CountNicknames_ScenarioSnippet(storyManager, scenarioSnippet.ReferenceIndex, i);
             }
         }
 
-        void CountNicknames_ScenarioSnippet(StoryManager_Scenario storyManager, int idx)
+        void CountNicknames_ScenarioSnippet(StoryManager_Scenario storyManager, int talkDataIndex, int referenceIndex)
         {
-            ScenarioSnippetTalk scenarioSnippetTalk = storyManager.storyData.TalkData[idx];
+            ScenarioSnippetTalk scenarioSnippetTalk = storyManager.storyData.TalkData[talkDataIndex];
             if (scenarioSnippetTalk.TalkCharacters.Length == 0) return;
             int character2dId = scenarioSnippetTalk.TalkCharacters[0].Character2dId;
 
@@ -131,7 +137,7 @@ namespace SekaiTools.UI
                     mobInfo.nicknames[scenarioSnippetTalk.WindowDisplayName]++;
                 }
 
-                mobInfo.AddSerif(storyManager.fileName, idx); // 记录台词
+                mobInfo.AddSerif(storyManager.fileName, referenceIndex); // 记录台词（Snippets 下标）
             }
         }
 

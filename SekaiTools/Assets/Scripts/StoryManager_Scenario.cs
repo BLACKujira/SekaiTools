@@ -1,4 +1,4 @@
-﻿using SekaiTools.Count;
+using SekaiTools.Count;
 using SekaiTools.DecompiledClass;
 using System.Collections.Generic;
 using System.IO;
@@ -20,9 +20,15 @@ namespace SekaiTools
         public override BaseTalkData[] GetTalkDatas()
         {
             List<BaseTalkData> baseTalkDatas = new List<BaseTalkData>();
-            for (int i = 0; i < storyData.TalkData.Length; i++)
+            if (storyData.Snippets == null || storyData.TalkData == null) return baseTalkDatas.ToArray();
+
+            for (int i = 0; i < storyData.Snippets.Length; i++)
             {
-                ScenarioSnippetTalk scenarioSnippetTalk = storyData.TalkData[i];
+                ScenarioSnippet scenarioSnippet = storyData.Snippets[i];
+                if (scenarioSnippet.Action != ScenarioSnippet.ActionType.Talk) continue;
+                if (scenarioSnippet.ReferenceIndex < 0 || scenarioSnippet.ReferenceIndex >= storyData.TalkData.Length) continue;
+
+                ScenarioSnippetTalk scenarioSnippetTalk = storyData.TalkData[scenarioSnippet.ReferenceIndex];
                 BaseTalkData baseTalkData = new BaseTalkData();
                 baseTalkData.referenceIndex = i;
                 int characterId = ConstData.GetCharacterId_Scenario(scenarioSnippetTalk);
@@ -32,7 +38,6 @@ namespace SekaiTools
                 baseTalkDatas.Add(baseTalkData);
             }
 
-            //TODO 按 Snippets 排序
             return baseTalkDatas.ToArray();
         }
     }
