@@ -1,4 +1,4 @@
-﻿using SekaiTools.DecompiledClass;
+using SekaiTools.DecompiledClass;
 using SekaiTools.DecompiledClass.Core.VirtualLive;
 using System;
 using System.Collections.Generic;

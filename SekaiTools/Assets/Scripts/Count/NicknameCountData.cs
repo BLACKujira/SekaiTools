@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -14,6 +14,9 @@ namespace SekaiTools.Count
         public const string mapTalkFolder = "MapTalk";
         public const string liveTalkFolder = "LiveTalk";
         public const string otherStoriesFolder = "OtherStories";
+        public const string systemVoiceFolder = "SystemVoice";
+        public const string mySekaiTalkFolder = "MySekaiTalk";
+
 
         public List<NicknameCountMatrix_Scenario> countMatrix_Unit = new List<NicknameCountMatrix_Scenario>();
         public List<NicknameCountMatrix_Scenario> countMatrix_Event = new List<NicknameCountMatrix_Scenario>();
@@ -21,6 +24,8 @@ namespace SekaiTools.Count
         public List<NicknameCountMatrix_Scenario> countMatrix_Map = new List<NicknameCountMatrix_Scenario>();
         public List<NicknameCountMatrix_Ceremony> countMatrix_Live = new List<NicknameCountMatrix_Ceremony>();
         public List<NicknameCountMatrix_Scenario> countMatrix_Other = new List<NicknameCountMatrix_Scenario>();
+        public List<NicknameCountMatrix_ADA> countMatrix_System = new List<NicknameCountMatrix_ADA>();
+        public List<NicknameCountMatrix_ADA> countMatrix_MySekai = new List<NicknameCountMatrix_ADA>();
         public NicknameCountMatrix[] NicknameCountMatrices
         {
             get
@@ -32,40 +37,42 @@ namespace SekaiTools.Count
                 nicknameCountMatrices.AddRange(countMatrix_Map);
                 nicknameCountMatrices.AddRange(countMatrix_Live);
                 nicknameCountMatrices.AddRange(countMatrix_Other);
+                nicknameCountMatrices.AddRange(countMatrix_System);
+                nicknameCountMatrices.AddRange(countMatrix_MySekai);
                 return nicknameCountMatrices.ToArray();
             }
         }
         public NicknameCountMatrix[] SortedNicknameCountMatrices => NicknameCountMatrix.Sort(NicknameCountMatrices);
         public int ChangedFileCount => NicknameCountMatrices.Where(ncm => ncm.ifChanged).Count();
 
-        public void AddCountMatrix(StoryType storyType, NicknameCountMatrix nicknameCountMatrix)
-        {
-            switch (storyType)
-            {
-                case StoryType.UnitStory:
-                    countMatrix_Unit.Add((NicknameCountMatrix_Scenario)nicknameCountMatrix);
-                    break;
-                case StoryType.EventStory:
-                    countMatrix_Event.Add((NicknameCountMatrix_Scenario)nicknameCountMatrix);
-                    break;
-                case StoryType.CardStory:
-                    countMatrix_Card.Add((NicknameCountMatrix_Scenario)nicknameCountMatrix);
-                    break;
-                case StoryType.MapTalk:
-                    countMatrix_Map.Add((NicknameCountMatrix_Scenario)nicknameCountMatrix);
-                    break;
-                case StoryType.LiveTalk:
-                    countMatrix_Live.Add((NicknameCountMatrix_Ceremony)nicknameCountMatrix);
-                    break;
-                case StoryType.OtherStory:
-                    countMatrix_Other.Add((NicknameCountMatrix_Scenario)nicknameCountMatrix);
-                    break;
-                case StoryType.SystemVoice:
-                    break;
-                default:
-                    break;
-            }
-        }
+        //public void AddCountMatrix(StoryType storyType, NicknameCountMatrix nicknameCountMatrix)
+        //{
+        //    switch (storyType)
+        //    {
+        //        case StoryType.UnitStory:
+        //            countMatrix_Unit.Add((NicknameCountMatrix_Scenario)nicknameCountMatrix);
+        //            break;
+        //        case StoryType.EventStory:
+        //            countMatrix_Event.Add((NicknameCountMatrix_Scenario)nicknameCountMatrix);
+        //            break;
+        //        case StoryType.CardStory:
+        //            countMatrix_Card.Add((NicknameCountMatrix_Scenario)nicknameCountMatrix);
+        //            break;
+        //        case StoryType.MapTalk:
+        //            countMatrix_Map.Add((NicknameCountMatrix_Scenario)nicknameCountMatrix);
+        //            break;
+        //        case StoryType.LiveTalk:
+        //            countMatrix_Live.Add((NicknameCountMatrix_Ceremony)nicknameCountMatrix);
+        //            break;
+        //        case StoryType.OtherStory:
+        //            countMatrix_Other.Add((NicknameCountMatrix_Scenario)nicknameCountMatrix);
+        //            break;
+        //        case StoryType.SystemVoice:
+        //            break;
+        //        default:
+        //            break;
+        //    }
+        //}
 
         public string SavePath { get; set; }
 
@@ -102,33 +109,33 @@ namespace SekaiTools.Count
 
         public NicknameCountMatrixByEvent GetCountMatrixByEvent() => new NicknameCountMatrixByEvent(countMatrix_Event.ToArray());
 
-        public static NicknameCountData Load_Classic(string folder)
-        {
-            NicknameCountData nicknameCountData = new NicknameCountData();
-            nicknameCountData.SavePath = folder;
-            void Load<T>(List<T> targetList, string folderName) where T : NicknameCountMatrix
-            {
-                string path = Path.Combine(folder, folderName);
-                if (Directory.Exists(path))
-                {
-                    string[] files = Directory.GetFiles(path);
-                    foreach (var file in files)
-                    {
-                        T t = JsonUtility.FromJson<T>(File.ReadAllText(file));
-                        t.fileName = Path.GetFileNameWithoutExtension(file);
-                        t.SavePath = file;
-                        targetList.Add(t);
-                    }
-                }
-            }
-            Load(nicknameCountData.countMatrix_Unit, unitStoriesFolder);
-            Load(nicknameCountData.countMatrix_Event, eventStoriesFolder);
-            Load(nicknameCountData.countMatrix_Card, cardStoriesFolder);
-            Load(nicknameCountData.countMatrix_Map, mapTalkFolder);
-            Load(nicknameCountData.countMatrix_Live, liveTalkFolder);
-            Load(nicknameCountData.countMatrix_Other, otherStoriesFolder);
-            return nicknameCountData;
-        }
+        //public static NicknameCountData Load_Classic(string folder)
+        //{
+        //    NicknameCountData nicknameCountData = new NicknameCountData();
+        //    nicknameCountData.SavePath = folder;
+        //    void Load<T>(List<T> targetList, string folderName) where T : NicknameCountMatrix
+        //    {
+        //        string path = Path.Combine(folder, folderName);
+        //        if (Directory.Exists(path))
+        //        {
+        //            string[] files = Directory.GetFiles(path);
+        //            foreach (var file in files)
+        //            {
+        //                T t = JsonUtility.FromJson<T>(File.ReadAllText(file));
+        //                t.fileName = Path.GetFileNameWithoutExtension(file);
+        //                t.SavePath = file;
+        //                targetList.Add(t);
+        //            }
+        //        }
+        //    }
+        //    Load(nicknameCountData.countMatrix_Unit, unitStoriesFolder);
+        //    Load(nicknameCountData.countMatrix_Event, eventStoriesFolder);
+        //    Load(nicknameCountData.countMatrix_Card, cardStoriesFolder);
+        //    Load(nicknameCountData.countMatrix_Map, mapTalkFolder);
+        //    Load(nicknameCountData.countMatrix_Live, liveTalkFolder);
+        //    Load(nicknameCountData.countMatrix_Other, otherStoriesFolder);
+        //    return nicknameCountData;
+        //}
 
         public static NicknameCountData Load(string folder)
         {
@@ -145,6 +152,9 @@ namespace SekaiTools.Count
                         break;
                     case ".ncmcer":
                         nicknameCountMatrix = LoadMatrix<NicknameCountMatrix_Ceremony>(file);
+                        break;
+                    case ".ncmada":
+                        nicknameCountMatrix = LoadMatrix<NicknameCountMatrix_ADA>(file);
                         break;
                     default:
                         break;
@@ -185,6 +195,12 @@ namespace SekaiTools.Count
                 case StoryType.OtherStory:
                     countMatrix_Other.Add((NicknameCountMatrix_Scenario)nicknameCountMatrix);
                     break;
+                case StoryType.SystemVoice:
+                    countMatrix_System.Add((NicknameCountMatrix_ADA)nicknameCountMatrix);
+                    break;
+                case StoryType.MySekaiTalk:
+                    countMatrix_MySekai.Add((NicknameCountMatrix_ADA)nicknameCountMatrix);
+                    break;
                 default:
                     break;
             }
@@ -214,7 +230,7 @@ namespace SekaiTools.Count
 
         public NicknameCountMatrix[] GetMatricesBefore(DateTime untilDateTime)
         {
-            return NicknameCountMatrices.Where(mat=>mat.PublishedAt<untilDateTime).ToArray();
+            return NicknameCountMatrices.Where(mat => mat.PublishedAt < untilDateTime).ToArray();
         }
     }
 }
