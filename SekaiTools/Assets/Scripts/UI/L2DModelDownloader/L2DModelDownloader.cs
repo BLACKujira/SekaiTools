@@ -1,13 +1,10 @@
-using SekaiTools.DecompiledClass;
 using SekaiTools.Live2D;
 using SekaiTools.SekaiViewerInterface;
-using SekaiTools.SekaiViewerInterface.Pages.Live2D;
 using SekaiTools.UI.Downloader;
 using SekaiTools.UI.L2DModelManagement;
-using System.Collections;
+using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -20,7 +17,7 @@ namespace SekaiTools.UI.L2DModelDownloader
         public Button btnDownload;
         public L2DModelDownloader_InfoArea infoArea;
         public ButtonGenerator2D buttonGenerator2D;
-        public MasterRefUpdateItem masterRefUpdateItem;
+        public Live2DModelListUpdateItem modelListUpdateItem;
         [Header("Settings")]
         public Color colorEdgeExist;
         [Header("Prefab")]
@@ -31,17 +28,21 @@ namespace SekaiTools.UI.L2DModelDownloader
 
         private void Awake()
         {
-            masterRefUpdateItem.OnTableUpdated += Refresh;
+            Live2DModelListManager.OnUpdated += Refresh;
+            string error;
+            if (!Live2DModelListManager.LoadFromCache(out error) && !string.IsNullOrEmpty(error))
+                Debug.LogWarning("加载模型列表缓存失败：" + error);
             GenerateItem();
+        }
+
+        private void OnDestroy()
+        {
+            Live2DModelListManager.OnUpdated -= Refresh;
         }
 
         void GenerateItem()
         {
-            MasterCostume2D[] masterCostume2Ds = EnvPath.GetTable<MasterCostume2D>("costume2ds");
-            string[] live2DModels = 
-                masterCostume2Ds
-                .Where((mc2d) => !string.IsNullOrEmpty(mc2d.live2dAssetbundleName))
-                .Select((mc2d) => mc2d.live2dAssetbundleName).ToArray();
+            string[] live2DModels = Live2DModelListManager.GetModelBases();
             buttonGenerator2D.Generate(live2DModels.Length,
                 (btn, id) =>
                 {
@@ -55,7 +56,6 @@ namespace SekaiTools.UI.L2DModelDownloader
                     selectedModelName = live2DModels[id];
                     infoArea.Refresh();
                 });
-
         }
 
         public void Refresh()
@@ -66,9 +66,17 @@ namespace SekaiTools.UI.L2DModelDownloader
 
         public void Apply()
         {
-            string buildmodeldataURL = $"{SekaiViewer.AssetUrl}/live2d/model/{SelectedModelName}_rip/buildmodeldata.asset";
+            string modelBase = SelectedModelName;
+            Live2DModelInfo modelInfo = Live2DModelListManager.GetDefaultModel(modelBase);
+            if (modelInfo == null)
+            {
+                WindowController.ShowMessage(Message.Error.STR_ERROR, "未找到模型信息，请先更新模型列表");
+                return;
+            }
+
+            string model3URL = Live2DModelListManager.GetModelFileUrl(modelInfo);
             string tempFile = Path.GetTempFileName();
-            DownloadFileInfo downloadFileInfoIter1 = new DownloadFileInfo(buildmodeldataURL, tempFile);
+            DownloadFileInfo downloadFileInfoIter1 = new DownloadFileInfo(model3URL, tempFile);
             Downloader.Downloader downloaderIter1 = window.OpenWindow<Downloader.Downloader>(downloaderPrefab);
             Downloader.Downloader.Settings settingsIter1 = new Downloader.Downloader.Settings();
             settingsIter1.downloadFiles = new DownloadFileInfo[] { downloadFileInfoIter1 };
@@ -76,40 +84,58 @@ namespace SekaiTools.UI.L2DModelDownloader
             downloaderIter1.Initialize(settingsIter1);
             downloaderIter1.OnComplete += () =>
             {
-                if(downloaderIter1.HasError)
+                if (downloaderIter1.HasError)
                 {
                     downloaderIter1.EnableLogView();
-                    WindowController.ShowMessage(Message.Error.STR_ERROR, "��ȡģ����Ϣʧ��");
+                    WindowController.ShowMessage(Message.Error.STR_ERROR, "获取模型信息失败");
+                    DeleteTempFile(tempFile);
                     return;
                 }
                 downloaderIter1.window.Close();
-                BuildModelData buildModelData = JsonUtility.FromJson<BuildModelData>(File.ReadAllText(tempFile));
 
-                List<DownloadFileInfo> downloadFileInfos = new List<DownloadFileInfo>();
-                DownloadFileInfo moc3FileInfo = new DownloadFileInfo
-                (
-                    $"{SekaiViewer.AssetUrl}/live2d/model/{SelectedModelName}_rip/{buildModelData.Moc3FileName}",
-                    $"{EnvPath.AssetFolder}/assets/live2d/model/{SelectedModelName}_rip/{selectedModelName}.moc3"
-                );
-                downloadFileInfos.Add(moc3FileInfo);
-
-                DownloadFileInfo physicsFileInfo = new DownloadFileInfo
-                (
-                    $"{SekaiViewer.AssetUrl}/live2d/model/{SelectedModelName}_rip/{buildModelData.PhysicsFileName}",
-                    $"{EnvPath.AssetFolder}/assets/live2d/model/{SelectedModelName}_rip/{selectedModelName}.physics3.json"
-                );
-                downloadFileInfos.Add(physicsFileInfo);
-
-                List<string> texturePaths = new List<string>();
-                foreach (var textureName in buildModelData.TextureNames)
+                Live2DModel3File model3;
+                try
                 {
-                    DownloadFileInfo textureFileInfo = new DownloadFileInfo
-                    (
-                        $"{SekaiViewer.AssetUrl}/live2d/model/{SelectedModelName}_rip/{textureName}",
-                        $"{EnvPath.AssetFolder}/assets/live2d/model/{SelectedModelName}_rip/{SelectedModelName}.2048/{Path.GetFileName(textureName)}"
-                    );
-                    downloadFileInfos.Add(textureFileInfo);
-                    texturePaths.Add($"{SelectedModelName}.2048/{Path.GetFileName(textureName)}");
+                    model3 = JsonUtility.FromJson<Live2DModel3File>(File.ReadAllText(tempFile));
+                }
+                catch (System.Exception e)
+                {
+                    WindowController.ShowMessage(Message.Error.STR_ERROR, "解析模型信息失败：" + e.Message);
+                    DeleteTempFile(tempFile);
+                    return;
+                }
+                if (model3 == null || model3.FileReferences == null ||
+                    string.IsNullOrEmpty(model3.FileReferences.Moc))
+                {
+                    WindowController.ShowMessage(Message.Error.STR_ERROR, "模型信息缺少必要的文件引用");
+                    DeleteTempFile(tempFile);
+                    return;
+                }
+
+                string localFolder = Path.Combine(EnvPath.Assets, "live2d", "model", modelBase + "_rip");
+                string model3Path = Path.Combine(localFolder, modelBase + ".model3.json");
+                List<DownloadFileInfo> downloadFileInfos = new List<DownloadFileInfo>();
+                HashSet<string> downloadedPaths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                string error;
+                if (!AddModelFile(downloadFileInfos, downloadedPaths, modelInfo, localFolder, model3.FileReferences.Moc, out error) ||
+                    (!string.IsNullOrEmpty(model3.FileReferences.Physics) &&
+                     !AddModelFile(downloadFileInfos, downloadedPaths, modelInfo, localFolder, model3.FileReferences.Physics, out error)))
+                {
+                    WindowController.ShowMessage(Message.Error.STR_ERROR, "模型文件路径无效：" + error);
+                    DeleteTempFile(tempFile);
+                    return;
+                }
+                if (model3.FileReferences.Textures != null)
+                {
+                    foreach (string textureName in model3.FileReferences.Textures)
+                    {
+                        if (!AddModelFile(downloadFileInfos, downloadedPaths, modelInfo, localFolder, textureName, out error))
+                        {
+                            WindowController.ShowMessage(Message.Error.STR_ERROR, "模型贴图路径无效：" + error);
+                            DeleteTempFile(tempFile);
+                            return;
+                        }
+                    }
                 }
 
                 Downloader.Downloader downloaderIter2 = window.OpenWindow<Downloader.Downloader>(downloaderPrefab);
@@ -117,22 +143,28 @@ namespace SekaiTools.UI.L2DModelDownloader
                 settingsIter2.downloadFiles = downloadFileInfos.ToArray();
                 settingsIter2.disableLogView = true;
                 downloaderIter2.Initialize(settingsIter2);
-                downloaderIter2.OnComplete +=
-                ()=>
+                downloaderIter2.OnComplete += () =>
                 {
                     if (downloaderIter2.HasError)
                     {
                         downloaderIter2.EnableLogView();
-                        WindowController.ShowMessage(Message.Error.STR_ERROR, "����ģ��ʧ��");
+                        WindowController.ShowMessage(Message.Error.STR_ERROR, "下载模型文件失败");
+                        DeleteTempFile(tempFile);
                         return;
                     }
                     downloaderIter2.window.Close();
-                    string model3Path = $"{EnvPath.AssetFolder}/assets/live2d/model/{SelectedModelName}_rip/{selectedModelName}.model3.json";
-                    Model3 model3 = new Model3(
-                        Path.GetFileName(moc3FileInfo.savePath),
-                        texturePaths.ToArray(),
-                        Path.GetFileName(physicsFileInfo.savePath));
-                    File.WriteAllText(model3Path, JsonUtility.ToJson(model3, true));
+                    try
+                    {
+                        Directory.CreateDirectory(localFolder);
+                        File.Copy(tempFile, model3Path, true);
+                    }
+                    catch (System.Exception e)
+                    {
+                        WindowController.ShowMessage(Message.Error.STR_ERROR, "保存模型信息失败：" + e.Message);
+                        DeleteTempFile(tempFile);
+                        return;
+                    }
+                    DeleteTempFile(tempFile);
                     L2DModelLoader.AddLocalModel(model3Path);
 
                     selectedModelName = null;
@@ -142,6 +174,46 @@ namespace SekaiTools.UI.L2DModelDownloader
                 downloaderIter2.StartDownload();
             };
             downloaderIter1.StartDownload();
+        }
+
+        bool AddModelFile(List<DownloadFileInfo> downloadFileInfos, HashSet<string> downloadedPaths,
+            Live2DModelInfo modelInfo, string localFolder, string relativePath, out string error)
+        {
+            error = null;
+            if (!Live2DModelListManager.IsSafeRelativePath(relativePath))
+            {
+                error = relativePath ?? string.Empty;
+                return false;
+            }
+
+            string localPath = Path.Combine(localFolder, relativePath.Replace('/', Path.DirectorySeparatorChar));
+            string fullLocalPath = Path.GetFullPath(localPath);
+            string fullLocalFolder = Path.GetFullPath(localFolder) + Path.DirectorySeparatorChar;
+            if (!fullLocalPath.StartsWith(fullLocalFolder, StringComparison.OrdinalIgnoreCase))
+            {
+                error = relativePath;
+                return false;
+            }
+
+            if (downloadedPaths.Add(fullLocalPath))
+            {
+                downloadFileInfos.Add(new DownloadFileInfo(
+                    Live2DModelListManager.GetModelAssetUrl(modelInfo, relativePath),
+                    localPath));
+            }
+            return true;
+        }
+
+        static void DeleteTempFile(string path)
+        {
+            try
+            {
+                if (!string.IsNullOrEmpty(path) && File.Exists(path))
+                    File.Delete(path);
+            }
+            catch
+            {
+            }
         }
     }
 }
