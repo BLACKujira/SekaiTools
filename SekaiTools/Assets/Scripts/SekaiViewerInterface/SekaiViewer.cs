@@ -7,7 +7,6 @@ namespace SekaiTools.SekaiViewerInterface
 {
     public enum ServerRegion { jp , tw , cn , en , kr }
 
-
     [System.Serializable]
     public class ServerNotFoundException : System.Exception
     {
