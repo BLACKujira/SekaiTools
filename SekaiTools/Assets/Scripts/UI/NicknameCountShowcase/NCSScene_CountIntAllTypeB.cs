@@ -1,4 +1,4 @@
-﻿using SekaiTools.Count;
+using SekaiTools.Count;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
