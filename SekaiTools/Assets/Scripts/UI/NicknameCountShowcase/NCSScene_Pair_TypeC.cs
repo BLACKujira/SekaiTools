@@ -37,16 +37,22 @@ namespace SekaiTools.UI.NicknameCountShowcase
         public NCSScene_Pair_TypeC_Item[] items = new NCSScene_Pair_TypeC_Item[20];
         public RectTransform scrollContent;
         [Header("Settings")]
-        public float scrollSpeed = 25f;
-        public float moveScrollAfter = 2;
+        public float scrollSpeed = 35f;
+        public float moveScrollAfter = 3;
         [Header("Runtime")]
         public float startScrollPosition = 705;
+
+        public override ConfigUIItem[] configUIItems => new ConfigUIItem[]
+        {
+            new ConfigUIItem_Float("卷轴速度","场景",() => scrollSpeed, x => scrollSpeed = x),
+            new ConfigUIItem_Float("卷轴移动延迟","场景",() => moveScrollAfter, x => moveScrollAfter = x),
+        };
 
         private void Awake()
         {
             startScrollPosition = scrollContent.anchoredPosition.y;
         }
-        
+
         private IEnumerator EMoveScroll()
         {
             yield return new WaitForSeconds(moveScrollAfter);
@@ -78,7 +84,7 @@ namespace SekaiTools.UI.NicknameCountShowcase
             {
                 var result = results[i];
                 result.Sort();
-                items[i].SetData(result.idA, result.idB, result.countA.ToString(), result.countB.ToString(), $"合计\n{result.Total}");
+                items[i].SetData(i + 1, result.idA, result.idB, result.countA.ToString(), result.countB.ToString(), $"合计\n{result.Total}");
             }
 
             if (!gameObject.activeSelf) return;

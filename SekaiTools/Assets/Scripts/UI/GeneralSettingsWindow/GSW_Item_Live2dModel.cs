@@ -1,4 +1,4 @@
-﻿using SekaiTools.Live2D;
+using SekaiTools.Live2D;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;

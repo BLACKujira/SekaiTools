@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -21,6 +21,7 @@ namespace SekaiTools.UI.GeneralSettingsWindow
         public GSW_Item_Unit item_Unit_Prefab;
         public GSW_Item_Int item_Int_Prefab;
         public GSW_Item_DateTime item_DateTime_Prefab;
+        public GSW_Item_Select item_Select_Prefab;
 
         public override (Type type, GSW_Item item)[] typeDictionary => 
             new (Type type, GSW_Item item)[]
@@ -37,7 +38,8 @@ namespace SekaiTools.UI.GeneralSettingsWindow
                 (typeof(ConfigUIItem_CutinScenePlayer),item_CutinScenePlayer_Prefab),
                 (typeof(ConfigUIItem_Unit),item_Unit_Prefab),
                 (typeof(ConfigUIItem_Int),item_Int_Prefab),
-                (typeof(ConfigUIItem_DateTime),item_DateTime_Prefab)
+                (typeof(ConfigUIItem_DateTime),item_DateTime_Prefab),
+                (typeof(ConfigUIItem_Select),item_Select_Prefab)
             };
     }
 }

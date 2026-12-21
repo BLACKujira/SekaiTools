@@ -1,0 +1,103 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace SekaiTools.UI.NicknameCountShowcase
+{
+    public class NCSScene_Kataomoi_TypeC : NCSScene
+    {
+        private class ResultItem
+        {
+            public int idA;
+            public int idB;
+            public float percentA;
+            public float percentB;
+
+            public float Difference => percentA - percentB;
+
+            public ResultItem(int idA, int idB, float percentA, float percentB)
+            {
+                if (percentA > percentB)
+                {
+                    this.idA = idA;
+                    this.idB = idB;
+                    this.percentA = percentA;
+                    this.percentB = percentB;
+                }
+                else
+                {
+                    this.idA = idB;
+                    this.idB = idA;
+                    this.percentA = percentB;
+                    this.percentB = percentA;
+                }
+            }
+        }
+
+        [Header("Components")]
+        public NCSScene_Pair_TypeC_Item[] items = new NCSScene_Pair_TypeC_Item[20];
+        public RectTransform scrollContent;
+        [Header("Settings")]
+        public float scrollSpeed = 35f;
+        public float moveScrollAfter = 3;
+        [Header("Runtime")]
+        public float startScrollPosition = 705;
+
+        public override ConfigUIItem[] configUIItems => new ConfigUIItem[]
+        {
+            new ConfigUIItem_Float("卷轴速度","场景",() => scrollSpeed, x => scrollSpeed = x),
+            new ConfigUIItem_Float("卷轴移动延迟","场景",() => moveScrollAfter, x => moveScrollAfter = x),
+        };
+
+        private void Awake()
+        {
+            startScrollPosition = scrollContent.anchoredPosition.y;
+        }
+
+        private IEnumerator EMoveScroll()
+        {
+            yield return new WaitForSeconds(moveScrollAfter);
+            while (true)
+            {
+                Vector2 anchoredPosition = scrollContent.anchoredPosition;
+                anchoredPosition.y = Mathf.MoveTowards(anchoredPosition.y, 0, Time.deltaTime * scrollSpeed);
+                scrollContent.anchoredPosition = anchoredPosition;
+                yield return 1;
+            }
+        }
+
+        public override void Refresh()
+        {
+            float[,] percents = new float[27, 27];
+            for (int i = 1; i < 27; i++)
+            {
+                int total = countData.GetCountTotal(i, true);
+                for (int j = 1; j < 27; j++)
+                {
+                    percents[i, j] = (float)countData[i, j].Total / total;
+                }
+            }
+
+            List<ResultItem> results = new();
+            for (int i = 1; i < 27; i++)
+            {
+                for (int j = i + 1; j < 27; j++)
+                {
+                    results.Add(new(i, j, percents[i, j], percents[j, i]));
+                }
+            }
+
+            results.Sort((x, y) => -x.Difference.CompareTo(y.Difference));
+
+            for (int i = 0; i < items.Length; i++)
+            {
+                var result = results[i];
+                items[i].SetData(i + 1, result.idA, result.idB, $"{result.percentA:0.00%}%", $"{result.percentB:0.00%}", $"相差\n{result.Difference:0.00%}");
+            }
+
+            if (!gameObject.activeSelf) return;
+            scrollContent.anchoredPosition = new Vector2(scrollContent.anchoredPosition.x, startScrollPosition);
+            StartCoroutine(EMoveScroll());
+        }
+    }
+}
