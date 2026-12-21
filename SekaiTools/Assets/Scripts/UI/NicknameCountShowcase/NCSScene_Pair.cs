@@ -1,6 +1,4 @@
-﻿using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
 
 namespace SekaiTools.UI.NicknameCountShowcase
 {
@@ -13,7 +11,7 @@ namespace SekaiTools.UI.NicknameCountShowcase
             List<SortItem> sortItems = new List<SortItem>();
             for (int i = 1; i < 27; i++)
             {
-                for (int j = i+1; j < 27; j++)
+                for (int j = i + 1; j < 27; j++)
                 {
                     Count.NicknameCountItem a = countData[i, j];
                     Count.NicknameCountItem b = countData[j, i];
@@ -50,7 +48,7 @@ namespace SekaiTools.UI.NicknameCountShowcase
 
             public void Sort()
             {
-                if(countA<countB)
+                if (countA < countB)
                 {
                     (idA, idB) = (idB, idA);
                     (countA, countB) = (countB, countA);

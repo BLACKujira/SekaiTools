@@ -1,0 +1,89 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace SekaiTools.UI.NicknameCountShowcase
+{
+    public class NCSScene_Pair_TypeC : NCSScene
+    {
+        private class ResultItem
+        {
+            public int idA;
+            public int idB;
+            public int countA;
+            public int countB;
+
+            public int Total => countA + countB;
+
+            public ResultItem(int idA, int idB, int countA, int countB)
+            {
+                this.idA = idA;
+                this.idB = idB;
+                this.countA = countA;
+                this.countB = countB;
+            }
+
+            public void Sort()
+            {
+                if (countA < countB)
+                {
+                    (idA, idB) = (idB, idA);
+                    (countA, countB) = (countB, countA);
+                }
+            }
+        }
+
+        [Header("Components")]
+        public NCSScene_Pair_TypeC_Item[] items = new NCSScene_Pair_TypeC_Item[20];
+        public RectTransform scrollContent;
+        [Header("Settings")]
+        public float scrollSpeed = 25f;
+        public float moveScrollAfter = 2;
+        [Header("Runtime")]
+        public float startScrollPosition = 705;
+
+        private void Awake()
+        {
+            startScrollPosition = scrollContent.anchoredPosition.y;
+        }
+        
+        private IEnumerator EMoveScroll()
+        {
+            yield return new WaitForSeconds(moveScrollAfter);
+            while (true)
+            {
+                Vector2 anchoredPosition = scrollContent.anchoredPosition;
+                anchoredPosition.y = Mathf.MoveTowards(anchoredPosition.y, 0, Time.deltaTime * scrollSpeed);
+                scrollContent.anchoredPosition = anchoredPosition;
+                yield return 1;
+            }
+        }
+
+        public override void Refresh()
+        {
+            List<ResultItem> results = new();
+            for (int i = 1; i < 27; i++)
+            {
+                for (int j = i + 1; j < 27; j++)
+                {
+                    Count.NicknameCountItem a = countData[i, j];
+                    Count.NicknameCountItem b = countData[j, i];
+                    results.Add(new(i, j, a.Total, b.Total));
+                }
+            }
+
+            results.Sort((x, y) => -x.Total.CompareTo(y.Total));
+
+            for (int i = 0; i < items.Length; i++)
+            {
+                var result = results[i];
+                result.Sort();
+                items[i].SetData(result.idA, result.idB, result.countA.ToString(), result.countB.ToString(), $"合计\n{result.Total}");
+            }
+
+            if (!gameObject.activeSelf) return;
+            scrollContent.anchoredPosition = new Vector2(scrollContent.anchoredPosition.x, startScrollPosition);
+            StartCoroutine(EMoveScroll());
+        }
+    }
+}
