@@ -1,9 +1,8 @@
-﻿using SekaiTools.Count;
+using SekaiTools.Count;
 using UnityEngine;
 
 namespace SekaiTools.UI.NicknameCountShowcase
 {
-
     public abstract class NCSScene : MonoBehaviour
     {
         public string itemName;

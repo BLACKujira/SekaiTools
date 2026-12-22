@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using SekaiTools.UI.Modifier;
@@ -30,8 +30,8 @@ namespace SekaiTools.UI.BackGround
             modifierUI_ColorBase.onColorChange.AddListener(()=>
             {
                 main.startColor = modifierUI_ColorBase.color;
-                targetParticleSystem.Stop();
-                targetParticleSystem.Play();
+                targetParticleSystem.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+                targetParticleSystem.Play(true);
             });
         }
 
