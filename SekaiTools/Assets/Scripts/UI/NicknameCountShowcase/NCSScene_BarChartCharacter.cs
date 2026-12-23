@@ -1,4 +1,4 @@
-﻿using SekaiTools.UI.DynamicBarChart;
+using SekaiTools.UI.DynamicBarChart;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -34,16 +34,11 @@ namespace SekaiTools.UI.NicknameCountShowcase
                 new ConfigUIItem_Int("排名","场景",()=>rank+1,(value)=>rank = value<1 ? 1 : value-1)
             };
 
+        KeyValuePair<string, int>[] countArray = new KeyValuePair<string, int>[0];
+
         public override void Refresh()
         {
             txtTitle.text = $"第 {rank + 1} 名持续时间";
-
-            foreach (var barChartCharacter_Item in items)
-            {
-                if (barChartCharacter_Item != null)
-                    Destroy(barChartCharacter_Item.gameObject);
-            }
-            items = new List<NCSScene_BarChartCharacter_Item>();
 
             List<DataFrameCharacter> dataFrames = DynamicBarChartCharacter.GetDataFrameCharacter(countData, characterId, player);
             Dictionary<string, int> count = new Dictionary<string, int>();
@@ -61,10 +56,24 @@ namespace SekaiTools.UI.NicknameCountShowcase
                 }
             }
 
-            KeyValuePair<string, int>[] countArray = count.OrderBy(kvp => -kvp.Value).ToArray();
+            countArray = count.OrderBy(kvp => -kvp.Value).ToArray();
+        }
 
+        public override void Play()
+        {
             if (playCoroutine != null) StopCoroutine(playCoroutine);
+            ClearItems();
             if (gameObject.activeSelf) playCoroutine = StartCoroutine(CoPlay(countArray));
+        }
+
+        void ClearItems()
+        {
+            foreach (var barChartCharacter_Item in items)
+            {
+                if (barChartCharacter_Item != null)
+                    Destroy(barChartCharacter_Item.gameObject);
+            }
+            items = new List<NCSScene_BarChartCharacter_Item>();
         }
 
         public override string GetSaveData()

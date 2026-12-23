@@ -94,8 +94,12 @@ namespace SekaiTools.UI.NicknameCountShowcase
                 var result = results[i];
                 items[i].SetData(i + 1, result.idA, result.idB, $"{result.percentA:0.00%}%", $"{result.percentB:0.00%}", $"相差\n{result.Difference:0.00%}");
             }
+        }
 
+        public override void Play()
+        {
             if (!gameObject.activeSelf) return;
+            StopAllCoroutines();
             scrollContent.anchoredPosition = new Vector2(scrollContent.anchoredPosition.x, startScrollPosition);
             StartCoroutine(EMoveScroll());
         }

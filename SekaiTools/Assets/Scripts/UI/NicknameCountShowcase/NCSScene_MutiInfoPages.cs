@@ -1,4 +1,4 @@
-﻿using SekaiTools.Count;
+using SekaiTools.Count;
 using SekaiTools.Spine;
 using SekaiTools.UI.BackGround;
 using System.Collections.Generic;
@@ -159,7 +159,6 @@ namespace SekaiTools.UI.NicknameCountShowcase
         public override void Initialize(NCSPlayerBase player)
         {
             base.Initialize(player);
-            RefreshPages();
             spineController.gameObject.SetActive(true);
         }
 

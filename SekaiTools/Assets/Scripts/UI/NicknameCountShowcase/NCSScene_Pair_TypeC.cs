@@ -86,8 +86,12 @@ namespace SekaiTools.UI.NicknameCountShowcase
                 result.Sort();
                 items[i].SetData(i + 1, result.idA, result.idB, result.countA.ToString(), result.countB.ToString(), $"合计\n{result.Total}");
             }
+        }
 
+        public override void Play()
+        {
             if (!gameObject.activeSelf) return;
+            StopAllCoroutines();
             scrollContent.anchoredPosition = new Vector2(scrollContent.anchoredPosition.x, startScrollPosition);
             StartCoroutine(EMoveScroll());
         }

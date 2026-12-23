@@ -1,4 +1,4 @@
-﻿using SekaiTools.UI.NicknameCountShowcase;
+using SekaiTools.UI.NicknameCountShowcase;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -22,7 +22,7 @@ namespace SekaiTools.UI.NCSSceneEditor
             scene.nCSScene.rectTransform.anchoredPosition = Vector2.zero;
             scene.nCSScene.rectTransform.localScale = Vector2.one;
             scene.nCSScene.gameObject.SetActive(true);
-            scene.nCSScene.Refresh();
+            scene.nCSScene.Play();
             window.OnClose.AddListener(() =>
             {
                 scene.nCSSceneSettings = scene.nCSScene.GetSaveData();
@@ -40,6 +40,7 @@ namespace SekaiTools.UI.NCSSceneEditor
                 {
                     scene.nCSSceneSettings = scene.nCSScene.GetSaveData();
                     scene.nCSScene.Refresh();
+                    scene.nCSScene.Play();
                 });
         }
 

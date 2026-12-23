@@ -1,4 +1,4 @@
-﻿using SekaiTools.Count;
+using SekaiTools.Count;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -127,7 +127,11 @@ namespace SekaiTools.UI.NicknameCountShowcase
                 item.SetData(keyValuePair.Key, keyValuePair.Value, keyValuePair.Key);
                 items.Add(item);
             }
+        }
 
+        public override void Play()
+        {
+            Stop();
             if (gameObject.activeSelf)
             {
                 Coroutine coroutine = StartCoroutine(CoPlay());

@@ -44,6 +44,14 @@ namespace SekaiTools.UI.NicknameCountShowcase
             this.countData = player.countData;
             this.player = player;
         }
+        /// <summary>
+        /// 根据场景设置和统计数据刷新场景内容。仅在场景或数据发生变化时调用。
+        /// </summary>
         public abstract void Refresh();
+
+        /// <summary>
+        /// 播放场景动画。不重新计算或生成场景数据，可用于重复播放。
+        /// </summary>
+        public virtual void Play() { }
     }
 }

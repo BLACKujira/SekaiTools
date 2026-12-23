@@ -1,4 +1,4 @@
-﻿using SekaiTools.Effect;
+using SekaiTools.Effect;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -54,6 +54,10 @@ namespace SekaiTools.UI.NicknameCountShowcase
         }
 
         public override void Refresh()
+        {
+        }
+
+        public override void Play()
         {
             if (playCoroutine != null) StopCoroutine(playCoroutine);
             if (gameObject.activeSelf) playCoroutine = StartCoroutine(CoPlay());

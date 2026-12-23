@@ -12,9 +12,6 @@ namespace SekaiTools.UI.NicknameCountShowcase
 
         public override void Refresh()
         {
-            StopAllCoroutines();
-            l2DController.HideModelAll();
-
             List<NicknameCountItem> nicknameCountItems = new List<NicknameCountItem>();
             for (int i = 1; i < 27; i++)
             {
@@ -33,6 +30,12 @@ namespace SekaiTools.UI.NicknameCountShowcase
 
             string totalText = $"共计 {total} 次 ，在 {countData.GetSerifCount(talkerId)} 句台词中";
             countTotal.Initialize(talkerId, totalText, total, countData.GetSerifCount(talkerId));
+        }
+
+        public override void Play()
+        {
+            StopAllCoroutines();
+            l2DController.HideModelAll();
             if (l2DController.live2DModels[talkerId])
             {
                 l2DController.ShowModelLeft((Character)talkerId);

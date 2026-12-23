@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using SekaiTools.Spine;
@@ -139,16 +139,19 @@ namespace SekaiTools.UI.NicknameCountShowcase
 
         public override void Refresh()
         {
+            rankPage.Initialize(countData, talkerId);
+            infoPage.Initialize(countData, talkerId);
+            spineController.ClearModel();
+            spineController.LoadData(spineScene);
+        }
+
+        public override void Play()
+        {
             StopAllCoroutines();
             page1.SetActive(true);
             page2.SetActive(false);
             page1Alpha = 1;
             page2Alpha = 0;
-
-            rankPage.Initialize(countData, talkerId);
-            infoPage.Initialize(countData, talkerId);
-            spineController.ClearModel();
-            spineController.LoadData(spineScene);
 
             if(gameObject.activeSelf) StartCoroutine(IPageChangeCoroutine());
         }

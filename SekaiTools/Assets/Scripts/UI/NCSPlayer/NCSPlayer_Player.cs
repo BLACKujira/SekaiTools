@@ -1,4 +1,4 @@
-﻿using SekaiTools.UI.NCSEditor;
+using SekaiTools.UI.NCSEditor;
 using SekaiTools.UI.NicknameCountShowcase;
 using System.Collections;
 using System.Collections.Generic;
@@ -36,7 +36,7 @@ namespace SekaiTools.UI.NCSPlayer
                     BackGroundController.backGroundController.Load(scene.backGround);
 
                 scene.nCSScene.gameObject.SetActive(true);
-                scene.nCSScene.Refresh();
+                scene.nCSScene.Play();
                 scene.nCSScene.transform.SetParent(targetTransformScene);
                 scene.nCSScene.rectTransform.localScale = Vector2.one;
                 scene.nCSScene.rectTransform.anchoredPosition = Vector2.zero;

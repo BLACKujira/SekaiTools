@@ -1,4 +1,4 @@
-﻿using SekaiTools.Count;
+using SekaiTools.Count;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -165,8 +165,12 @@ namespace SekaiTools.UI.NicknameCountShowcase
             {
                 imgCharIcons[i + 1].sprite = charIconSet.icons[nicknameCountItems[i].talkerId];
             }
+        }
 
-            if(gameObject.activeSelf)
+        public override void Play()
+        {
+            Stop();
+            if (gameObject.activeSelf)
             {
                 Coroutine coroutine = StartCoroutine(CoPlay());
                 playCoroutines.Add(coroutine);
