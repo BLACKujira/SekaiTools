@@ -51,10 +51,27 @@ namespace SekaiTools.UI.NicknameCountShowcase
                         imageKey,
                         $"{EnvPath.Assets}/event/{ev.assetbundleName}/logo_rip/logo.png");
                 }
-                txtTip.text = @$"统计范围：从开服到第{ev.id}次活动「{ev.name}」的主线剧情、
+
+                switch(language)
+                {
+                    case NCSSceneLanguage.Chinese:
+                        txtTip.text = @$"统计范围：从开服到第{ev.id}次活动「{ev.name}」的主线剧情、
 活动剧情（不包括回忆活动）、地图对话、卡面剧情、
 Live对话、MySekai对话、系统语音以及部分特殊剧情。";
-
+                        break;
+                    case NCSSceneLanguage.Japanese:
+                        txtTip.text = @$"集計範囲：サービス開始から第{ev.id}回イベント「{ev.name}」までの
+ユニットストーリー、イベントストーリー（総集編を除く）、
+マップ会話、カードエピソード、バーチャルライブ会話、
+マイセカイ会話、システムボイス、および一部の特殊ストーリー。";
+                        break;
+                    case NCSSceneLanguage.English:
+                        txtTip.text = @$"Scope: From the game's launch through Event #{ev.id}, ""{ev.name}"", 
+including unit stories, event stories (excluding Memories events), 
+map conversations, card stories, Live conversations, 
+MySekai conversations, system voice lines, and some special stories.";
+                        break;
+                }
             }
             else
             {

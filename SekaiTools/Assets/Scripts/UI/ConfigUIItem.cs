@@ -1,10 +1,9 @@
-﻿using System;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
 using SekaiTools.Live2D;
 using SekaiTools.Spine;
 using SekaiTools.UI.L2DModelSelect;
+using System;
+using System.Collections.Generic;
+using UnityEngine;
 
 namespace SekaiTools.UI
 {
@@ -60,6 +59,17 @@ namespace SekaiTools.UI
         public ConfigUIItem_Select(string itemName, string itemGroup, string[] options, Func<int> getValue, Action<int> setValue) : base(itemName, itemGroup, getValue, setValue)
         {
             this.options = options;
+        }
+    }
+
+    public class ConfigUIItem_Enum<T> : ConfigUIItem_Select where T : Enum
+    {
+        public ConfigUIItem_Enum(string itemName, string itemGroup, Func<T> getValue, Action<T> setValue)
+            : base(itemName, itemGroup,
+                Enum.GetNames(typeof(T)),
+                () => Convert.ToInt32(getValue()),
+                value => setValue((T)Enum.ToObject(typeof(T), value)))
+        {
         }
     }
 

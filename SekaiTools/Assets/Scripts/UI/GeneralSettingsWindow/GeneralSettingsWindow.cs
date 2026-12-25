@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -79,7 +79,23 @@ namespace SekaiTools.UI.GeneralSettingsWindow
                 height += gSWLabel.rectTransform.sizeDelta.y;
                 height += itemDistance;
 
-                GSW_Item gSWItem = Instantiate(runtimeTypeDictionary[item.GetType()], targetRectTransform);
+                Type itemType = item.GetType();
+                GSW_Item prefab = null;
+
+                while (itemType != null)
+                {
+                    if (runtimeTypeDictionary.TryGetValue(itemType, out prefab))
+                        break;
+                    itemType = itemType.BaseType;
+                }
+
+                if (prefab == null)
+                {
+                    Debug.LogError($"未找到配置项对应的UI预制体：{item.GetType()}");
+                    return;
+                }
+
+                GSW_Item gSWItem = Instantiate(prefab, targetRectTransform);
                 gSWItem.rectTransform.anchoredPosition = new Vector2(gSWItem.rectTransform.anchoredPosition.x,-height);
                 gSWItem.Initialize(item,this);
                 height += gSWItem.rectTransform.sizeDelta.y;

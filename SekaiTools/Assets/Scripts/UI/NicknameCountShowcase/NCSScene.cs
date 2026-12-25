@@ -1,15 +1,36 @@
 using SekaiTools.Count;
+using System;
 using UnityEngine;
 
 namespace SekaiTools.UI.NicknameCountShowcase
 {
     public abstract class NCSScene : MonoBehaviour
     {
+        [Serializable]
+        public class DefaultSettings
+        {
+            public float holdTime;
+            public NCSSceneLanguage language;
+
+            public DefaultSettings(NCSScene nCSScene)
+            {
+                holdTime = nCSScene.holdTime;
+                language = nCSScene.language;
+            }
+
+            public DefaultSettings()
+            {
+                holdTime = 14;
+                language = NCSSceneLanguage.Chinese;
+            }
+        }
+
         public string itemName;
         [TextArea]
         public string description;
         public Sprite preview;
-        public float holdTime = 10;
+        public float holdTime = 14;
+        public NCSSceneLanguage language = NCSSceneLanguage.Chinese;
         [System.NonSerialized] public NicknameCountData countData;
         [System.NonSerialized] public NCSPlayerBase player;
         RectTransform _rectTransform;
@@ -28,15 +49,34 @@ namespace SekaiTools.UI.NicknameCountShowcase
 
         public virtual string GetSaveData()
         {
-            return holdTime.ToString();
+            return JsonUtility.ToJson(new DefaultSettings(this));
         }
         public virtual void LoadData(string serializedData)
         {
-            holdTime = float.Parse(serializedData);
+            try
+            {
+                DefaultSettings settings = JsonUtility.FromJson<DefaultSettings>(serializedData);
+                holdTime = settings.holdTime;
+                language = settings.language;
+            }
+            catch
+            {
+                try
+                {
+                    holdTime = float.Parse(serializedData);
+                }
+                catch
+                {
+                    Debug.LogWarning("无法加载场景数据，回退到默认值");
+                }
+            }
         }
         public virtual void NewData() { }
         public virtual ConfigUIItem[] configUIItems => new ConfigUIItem[]
-            {new ConfigUIItem_Float("持续时间","scene",()=>holdTime,(value)=>holdTime = value)};
+        {
+            new ConfigUIItem_Float("持续时间","scene",()=>holdTime,(value)=>holdTime = value),
+            new ConfigUIItem_Enum<NCSSceneLanguage>("语言","scene",()=>language,(value)=>language = value),
+        };
         public virtual string Information => $"持续时间 {holdTime:0.00}";
 
         public virtual void Initialize(NCSPlayerBase player)
