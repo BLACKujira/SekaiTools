@@ -31,6 +31,7 @@ namespace SekaiTools.UI.NicknameCountShowcase
             int charRId = 1;
             for (int i = 1; i < 27; i++)
             {
+                if (i == charId) continue;
                 int total = nicknameCountData[charId, i].Total;
                 if (total > maxCount) { maxCount = total; charRId = i; }
             }

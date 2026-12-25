@@ -191,6 +191,9 @@ namespace SekaiTools
 
         public static int IsLive2DModelOfCharacter(string name, bool mergeVirtualSinger = true)
         {
+            if (name.StartsWith("v2_")) 
+                name = name[3..];
+
             for (int i = 1; i < 27; i++)
             {
                 string value = i.ToString("00")+((Character)i).ToString();

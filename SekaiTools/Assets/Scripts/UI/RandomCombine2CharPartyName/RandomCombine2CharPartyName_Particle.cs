@@ -1,4 +1,4 @@
-﻿using SekaiTools.Effect;
+using SekaiTools.Effect;
 using UnityEngine;
 
 namespace SekaiTools.UI.RandomCombine2CharPartyName

@@ -1,4 +1,4 @@
-﻿using SekaiTools.Live2D;
+using SekaiTools.Live2D;
 using SekaiTools.UI.L2DModelSelect;
 using System.Collections;
 using System.Collections.Generic;
@@ -72,6 +72,7 @@ namespace SekaiTools.UI.NicknameCountShowcase
         public override void LoadData(string serializedData)
         {
             Settings settings = JsonUtility.FromJson<Settings>(serializedData);
+            holdTime = settings.holdTime;
             audioClipName = settings.voiceName;
             talkerId = settings.talkerId;
             voiceDelay = settings.voiceDelay;

@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -33,6 +34,14 @@ namespace SekaiTools.UI.NicknameCountShowcase
             }
         }
 
+        [Serializable]
+        private class Settings
+        {
+            public float holdTime;
+            public float scrollSpeed;
+            public float moveScrollAfter;
+        }
+
         [Header("Components")]
         public NCSScene_Pair_TypeC_Item[] items = new NCSScene_Pair_TypeC_Item[20];
         public RectTransform scrollContent;
@@ -44,6 +53,7 @@ namespace SekaiTools.UI.NicknameCountShowcase
 
         public override ConfigUIItem[] configUIItems => new ConfigUIItem[]
         {
+            new ConfigUIItem_Float("持续时间","scene",()=>holdTime,(value)=>holdTime = value),
             new ConfigUIItem_Float("卷轴速度","场景",() => scrollSpeed, x => scrollSpeed = x),
             new ConfigUIItem_Float("卷轴移动延迟","场景",() => moveScrollAfter, x => moveScrollAfter = x),
         };
@@ -51,6 +61,32 @@ namespace SekaiTools.UI.NicknameCountShowcase
         private void Awake()
         {
             startScrollPosition = scrollContent.anchoredPosition.y;
+        }
+
+        public override string GetSaveData()
+        {
+            Settings settings = new()
+            {
+                holdTime = holdTime,
+                scrollSpeed = scrollSpeed,
+                moveScrollAfter = moveScrollAfter
+            };
+            return JsonUtility.ToJson(settings);
+        }
+
+        public override void LoadData(string serializedData)
+        {
+            try
+            {
+                Settings settings = JsonUtility.FromJson<Settings>(serializedData);
+                holdTime = settings.holdTime;
+                scrollSpeed = settings.scrollSpeed;
+                moveScrollAfter = settings.moveScrollAfter;
+            }
+            catch (System.Exception e)
+            {
+                Debug.LogError(e);
+            }
         }
 
         private IEnumerator EMoveScroll()

@@ -1,4 +1,4 @@
-﻿using SekaiTools.Count;
+using SekaiTools.Count;
 using System;
 using System.Linq;
 using UnityEngine;
@@ -19,7 +19,7 @@ namespace SekaiTools.UI.NicknameCountShowcase
                 new ConfigUIItem_DateTime("上次统计时间","increase",()=>lastTimeCount,value=>lastTimeCount = value)
             };
 
-        DateTime lastTimeCount = new DateTime(2022, 05, 01);
+        DateTime lastTimeCount = new DateTime(2023, 02, 14);
 
         protected override void SetCharLGraphics(int charId)
         {
@@ -43,6 +43,7 @@ namespace SekaiTools.UI.NicknameCountShowcase
             NicknameCountMatrix[] countMatricesLastTime = nicknameCountData.GetMatricesBefore(lastTimeCount);
             for (int i = 1; i < 27; i++)
             {
+                if (i == charId) continue;
                 int total = nicknameCountData[charId, i].Total;
                 int totalLastTime = countMatricesLastTime.Sum(mat => mat[charId, i].Times);
                 int increase = total - totalLastTime;

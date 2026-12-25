@@ -1,4 +1,4 @@
-﻿using SekaiTools.Count;
+using SekaiTools.Count;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -18,7 +18,7 @@ namespace SekaiTools.UI.NicknameCountShowcase
 
         public override string Information =>  $"上次统计时间 {lastTimeCount:D} , " + base.Information;
 
-        DateTime lastTimeCount = new DateTime(2022, 05, 01);
+        DateTime lastTimeCount = new DateTime(2023, 02, 14);
 
         public override void Refresh()
         {

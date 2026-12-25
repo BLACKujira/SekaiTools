@@ -1,6 +1,4 @@
-﻿using SekaiTools.UI.Downloader;
 using SekaiTools.UI.GenericInitializationParts;
-using SekaiTools.UI.NicknameCountShowcase;
 using System.Collections.Generic;
 using System.IO;
 
@@ -23,7 +21,6 @@ namespace SekaiTools.UI.NCSEditorInitialize
                 return keys;
             }
         }
-        protected override DownloadFileInfo[] RequireFileList => base.RequireFileList;
         protected override string DefaultFileName => Path.GetFileNameWithoutExtension(nicknameCountShowcase.SavePath) + ".imd";
 
         Count.Showcase.NicknameCountShowcase nicknameCountShowcase;

@@ -1,20 +1,17 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using System.IO;
-using System.Windows.Forms;
-using SekaiTools.DecompiledClass;
-using System;
-using System.Linq;
-using SekaiTools.SekaiViewerInterface;
 using SekaiTools.Count;
+using SekaiTools.SekaiViewerInterface;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
 using System.Text.RegularExpressions;
+using UnityEngine;
 
 namespace SekaiTools
 {
     public static class ExtensionTools
     {
-        public static void CopyComponentValues(this Transform to,Transform from)
+        public static void CopyComponentValues(this Transform to, Transform from)
         {
             to.position = from.position;
             to.rotation = from.rotation;
@@ -37,7 +34,7 @@ namespace SekaiTools
             return newTex;
         }
 
-        public static Texture2D Capture(RectTransform rectTransform,Canvas targetCanvas)
+        public static Texture2D Capture(RectTransform rectTransform, Canvas targetCanvas)
         {
             int width = (int)(rectTransform.rect.width * targetCanvas.scaleFactor);
             int height = (int)(rectTransform.rect.height * targetCanvas.scaleFactor);
@@ -127,7 +124,7 @@ namespace SekaiTools
             relativeTo = Path.GetFullPath(relativeTo);
             path = Path.GetFullPath(path);
             if (!path.StartsWith(relativeTo)) throw new NotImplementedException();
-            return $".{path.Substring(relativeTo.Length,path.Length-relativeTo.Length)}";
+            return $".{path.Substring(relativeTo.Length, path.Length - relativeTo.Length)}";
         }
 
         public static string GetFullPath(string path, string basePath)
@@ -141,7 +138,7 @@ namespace SekaiTools
             return $"{basePath}{path.Substring(1, path.Length - 1)}";
         }
 
-        public static string ChangeFolder(string fromFolder,string toFolder,string path)
+        public static string ChangeFolder(string fromFolder, string toFolder, string path)
         {
             string relativePath = GetRelativePath(fromFolder, path);
             return GetFullPath(relativePath, toFolder);
@@ -150,11 +147,11 @@ namespace SekaiTools
         public static string[] GetAllFiles(string folder)
         {
             List<string> files = new List<string>();
-            GetAllFiles_SingleFolder(folder,files);
+            GetAllFiles_SingleFolder(folder, files);
             return files.ToArray();
         }
 
-        static void GetAllFiles_SingleFolder(string folder,List<string> fileList)
+        static void GetAllFiles_SingleFolder(string folder, List<string> fileList)
         {
             string[] files = Directory.GetFiles(folder);
             fileList.AddRange(files);
@@ -168,10 +165,11 @@ namespace SekaiTools
         public static string GetUrlInSV(string fileInAssetFolder)
         {
             string relativePath = GetRelativePath(EnvPath.Assets, fileInAssetFolder);
-            return SekaiViewer.AssetUrl + relativePath.Substring(1,relativePath.Length-1);
+            relativePath = relativePath.Replace("_rip", ""); // 应对CDN升级的临时兼容
+            return SekaiViewer.AssetUrl + relativePath.Substring(1, relativePath.Length - 1);
         }
 
-        public static int CountNicknameCountMatrices(this NicknameCountMatrix[] nicknameCountMatrices,int talkerId,int nameId)
+        public static int CountNicknameCountMatrices(this NicknameCountMatrix[] nicknameCountMatrices, int talkerId, int nameId)
         {
             return nicknameCountMatrices.Sum(ncs => ncs[talkerId, nameId].Times);
         }
