@@ -16,7 +16,7 @@ namespace SekaiTools.UI.NicknameCountShowcase
                 new ConfigUIItem_DateTime("上次统计时间","increase",()=>lastTimeCount,value=>lastTimeCount = value)
             };
 
-        public override string Information =>  $"上次统计时间 {lastTimeCount:D} , " + base.Information;
+        public override string Information => $"上次统计时间 {lastTimeCount:D} , " + base.Information;
 
         DateTime lastTimeCount = new DateTime(2023, 02, 14);
 
@@ -30,12 +30,13 @@ namespace SekaiTools.UI.NicknameCountShowcase
             {
                 for (int j = 1; j < 27; j++)
                 {
+                    if (j == i) continue;
                     sortItems.Add(new SortItem(i, j,
                         countMatricesNow.CountNicknameCountMatrices(i, j),
                         countMatricesLastTime.CountNicknameCountMatrices(i, j)));
                 }
             }
-            sortItems.Sort((x,y)=>x.Increase.CompareTo(y.Increase));
+            sortItems.Sort((x, y) => x.Increase.CompareTo(y.Increase));
             sortItems.Reverse();
             for (int i = 0; i < items.Length; i++)
             {
