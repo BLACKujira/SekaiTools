@@ -128,7 +128,7 @@ namespace SekaiTools.UI.NicknameCountShowcase
             for (int i = 0; i < items.Length; i++)
             {
                 var result = results[i];
-                items[i].SetData(i + 1, result.idA, result.idB, $"{result.percentA:0.00%}%", $"{result.percentB:0.00%}", $"相差\n{result.Difference:0.00%}");
+                items[i].SetData(i + 1, result.idA, result.idB, $"{result.percentA:0.00%}", $"{result.percentB:0.00%}", $"相差\n{result.Difference:0.00%}");
             }
         }
 
