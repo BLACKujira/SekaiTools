@@ -10,6 +10,8 @@ namespace SekaiTools.UI.NicknameCountShowcase
     {
         [Header("Components")]
         public Image imgEvLogo;
+        public RectTransform rectWindow;
+        public Text txtContent;
         public Text txtTip;
 
         public HashSet<string> RequireImageKeys => new HashSet<string>() { requireEvIconKey };
@@ -55,21 +57,30 @@ namespace SekaiTools.UI.NicknameCountShowcase
                 switch(language)
                 {
                     case NCSSceneLanguage.Chinese:
-                        txtTip.text = @$"统计范围：从开服到第{ev.id}次活动「{ev.name}」的主线剧情、
+                        rectWindow.sizeDelta = new Vector2(1050, 310);
+                        txtContent.text = @$"统计范围：从开服到第{ev.id}次活动「{ev.name}」的主线剧情、
 活动剧情（不包括回忆活动）、地图对话、卡面剧情、
 Live对话、MySekai对话、系统语音以及部分特殊剧情。";
+                        txtTip.text = "※ 统计采用机械匹配+部分人工复查，不能保证百分百准确";
+                        txtContent.fontSize = 27;
                         break;
                     case NCSSceneLanguage.Japanese:
-                        txtTip.text = @$"集計範囲：サービス開始から第{ev.id}回イベント「{ev.name}」までの
+                        rectWindow.sizeDelta = new Vector2(1125, 310);
+                        txtContent.text = @$"集計範囲：サービス開始から第{ev.id}回イベント「{ev.name}」までの
 ユニットストーリー、イベントストーリー（総集編を除く）、
 マップ会話、カードエピソード、バーチャルライブ会話、
 マイセカイ会話、システムボイス、および一部の特殊ストーリー。";
+                        txtTip.text = "※ 集計結果には多少の誤差が含まれる場合があります";
+                        txtContent.fontSize = 26;
                         break;
                     case NCSSceneLanguage.English:
-                        txtTip.text = @$"Scope: From the game's launch through Event #{ev.id}, ""{ev.name}"", 
+                        rectWindow.sizeDelta = new Vector2(1200, 310);
+                        txtContent.text = @$"Scope: From the game's launch through Event #{ev.id}, ""{ev.name}"", 
 including unit stories, event stories (excluding Memories events), 
 map conversations, card stories, Live conversations, 
 MySekai conversations, system voice lines, and some special stories.";
+                        txtTip.text = "※ Results may contain minor inaccuracies";
+                        txtContent.fontSize = 26;
                         break;
                 }
             }

@@ -54,8 +54,11 @@ MonoBehaviour:
   description: "\u663E\u793A\u7EDF\u8BA1\u8303\u56F4"
   preview: {fileID: 21300000, guid: a6e0ce65696d2524790147cdbf0541b7, type: 3}
   holdTime: 10
+  language: 0
   imgEvLogo: {fileID: 7447773626111587726}
-  txtTip: {fileID: 2478786740977731695}
+  rectWindow: {fileID: 7496499503077869189}
+  txtContent: {fileID: 2478786740977731695}
+  txtTip: {fileID: 7358738881344599723}
   requireEvIconKey: 
 --- !u!1 &1886379641391835089
 GameObject:
@@ -219,7 +222,7 @@ GameObject:
   - component: {fileID: 990823728793991419}
   - component: {fileID: 7358738881344599723}
   m_Layer: 5
-  m_Name: TipText
+  m_Name: Tip
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -298,7 +301,7 @@ GameObject:
   - component: {fileID: 3062058543737240373}
   - component: {fileID: 2478786740977731695}
   m_Layer: 5
-  m_Name: Text
+  m_Name: Content
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -344,7 +347,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.2784314, g: 0.2784314, b: 0.34509805, a: 1}
+  m_Color: {r: 0.27058825, g: 0.27058825, b: 0.40392157, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -552,8 +555,8 @@ RectTransform:
   - {fileID: 3249123985060865393}
   - {fileID: 5905124210459951857}
   - {fileID: 2033758362553752246}
-  - {fileID: 1260525373220995660}
   - {fileID: 8461820377595088868}
+  - {fileID: 1260525373220995660}
   - {fileID: 5280423001712493449}
   m_Father: {fileID: 6369621207860531986}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
