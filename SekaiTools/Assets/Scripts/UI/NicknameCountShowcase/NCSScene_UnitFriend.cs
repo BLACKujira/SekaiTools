@@ -1,4 +1,4 @@
-﻿using SekaiTools.Count;
+using SekaiTools.Count;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -11,6 +11,8 @@ namespace SekaiTools.UI.NicknameCountShowcase
         [Header("Components")]
         public NCSScene_UnitFriend_Item[] items;
         public Image imgUnitIcon;
+        public Text txtTitle;
+        public RectTransform rectTitle;
         [Header("Settings")]
         public bool isVirtualSinger = false;
         public IconSet unitIconSet;
@@ -18,10 +20,11 @@ namespace SekaiTools.UI.NicknameCountShowcase
         public Unit Unit => unit;
 
         public override ConfigUIItem[] configUIItems => new ConfigUIItem[]
-            {
-                new ConfigUIItem_Float("持续时间","scene",()=>holdTime,(value)=>holdTime = value),
-                new ConfigUIItem_Unit("组合","scene",()=>unit,(value)=>unit = value)
-            };
+        {
+            new ConfigUIItem_Float("持续时间","scene",()=>holdTime,(value)=>holdTime = value),
+            new ConfigUIItem_Unit("组合","scene",()=>unit,(value)=>unit = value),
+            new ConfigUIItem_Enum<NCSSceneLanguage>("语言","scene",()=>language,(value)=>language = value),
+        };
 
         public override string Information => $"组合 {ConstData.units[unit].name} , " + base.Information;
 
@@ -56,16 +59,33 @@ namespace SekaiTools.UI.NicknameCountShowcase
             {
                 NCSScene_UnitFriend_Item item = items[i];
                 CountResult countResult = countResults[i];
-                item.Initialize(countResult.charId, countResult.countChars);
+                item.Initialize(countResult.charId, countResult.countChars, language);
+            }
+
+            switch (language)
+            {
+                case NCSSceneLanguage.Chinese:
+                    txtTitle.text = "亲友排行";
+                    rectTitle.anchoredPosition = new(0, rectTitle.anchoredPosition.y);
+                    break;
+                case NCSSceneLanguage.Japanese:
+                    txtTitle.text = "よく呼ばれる他ユニットメンバー";
+                    rectTitle.anchoredPosition = new(-240, rectTitle.anchoredPosition.y);
+                    break;
+                case NCSSceneLanguage.English:
+                    txtTitle.text = "Most Mentioned Other-Unit Members";
+                    rectTitle.anchoredPosition = new(-300, rectTitle.anchoredPosition.y);
+                    break;
             }
         }
 
         public override void LoadData(string serializedData)
         {
             try
-            { 
+            {
                 SaveData saveData = JsonUtility.FromJson<SaveData>(serializedData);
                 holdTime = saveData.holdTime;
+                language = saveData.language;
                 unit = saveData.unit;
             }
             catch { }
@@ -80,11 +100,13 @@ namespace SekaiTools.UI.NicknameCountShowcase
         public class SaveData
         {
             public float holdTime;
+            public NCSSceneLanguage language;
             public Unit unit;
 
             public SaveData(NCSScene_UnitFriend nCSScene_UnitFriend)
             {
                 holdTime = nCSScene_UnitFriend.holdTime;
+                language = nCSScene_UnitFriend.language;
                 unit = nCSScene_UnitFriend.unit;
             }
         }
