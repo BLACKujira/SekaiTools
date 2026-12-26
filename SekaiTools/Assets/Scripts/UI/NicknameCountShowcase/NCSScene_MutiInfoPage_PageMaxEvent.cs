@@ -47,24 +47,21 @@ namespace SekaiTools.UI.NicknameCountShowcase
                         titleText.text = $"单次活动提及次数最多：{maxCount}次";
                         infoText.text = $@"在第 {maxEventId} 期活动 
 {masterEvent.name} 中，
-{ConstData.characters[charId].namae} 一共提到了 {ConstData.characters[maxCharId].namae} {maxCount} 次。";
+{ConstData.characters[charId].namae} 一共提到了 {ConstData.characters[maxCharId].namae} {maxCount} 次";
                         break;
                     case NCSSceneLanguage.Japanese:
-                        titleText.text = $"イベント最多言及：{maxCount}回";
+                        titleText.text = $"イベントでの言及回数最多：{maxCount}回";
                         infoText.text = $@"第{maxEventId}回イベント
-「{masterEvent.name}」にて、
-{ConstData.characters[charId].namae}は{ConstData.characters[maxCharId].namae}の名前を合計{maxCount}回呼びました。";
+「{masterEvent.name}」では、
+{ConstData.characters[charId].namae}は{ConstData.characters[maxCharId].namae}の名前を合計{maxCount}回呼びました";
                         break;
                     case NCSSceneLanguage.English:
-                        titleText.text = $"Most Mentions in a Single Event: {maxCount} times";
-                        infoText.text = $@"In Event #{maxEventId},
+                        titleText.text = $"Most Mentions in a Single Event: {maxCount}";
+                        infoText.text = $@"In Event #{maxEventId}
 ""{masterEvent.name}"",
 {ConstData.characters[charId].namae} mentioned {ConstData.characters[maxCharId].namae} {maxCount} times in total."; 
                         break;
                 }
-
-
-
 
                 string imageKey = $"{masterEvent.assetbundleName}_logo";
                 requireEvIconKey = imageKey;

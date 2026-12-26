@@ -57,11 +57,11 @@ namespace SekaiTools.UI.NicknameCountShowcase
                     break;
                 case NCSSceneLanguage.Japanese:
                     string dateJa = lastTimeCount.ToString("yyyy年M月", CultureInfo.InvariantCulture);
-                    txtTitle.text = $"増加数ランキング（{dateJa}から）";
+                    txtTitle.text = $"言及回数の伸びランキング（{dateJa}から現在まで）";
                     break;
                 case NCSSceneLanguage.English:
                     string dateEn = lastTimeCount.ToString("MMMM yyyy", CultureInfo.InvariantCulture);
-                    txtTitle.text = $"Mention Increase Ranking (from {dateEn})";
+                    txtTitle.text = $"Mention Growth Ranking (since {dateEn})";
                     break;
             }
         }

@@ -65,17 +65,17 @@ namespace SekaiTools.UI.NicknameCountShowcase
                         titleText.text = $"单次卡面剧情提及最多：{maxCount}次";
                         infoText.text = $@"在 {ConstData.characters[card.characterId].namae} 的卡片
 {card.prefix} 中，
-{ConstData.characters[charId].namae} 一共提到了 {ConstData.characters[maxCharId].namae} {maxCount} 次。";
+{ConstData.characters[charId].namae} 一共提到了 {ConstData.characters[maxCharId].namae} {maxCount} 次";
                         break;
                     case NCSSceneLanguage.Japanese:
-                        titleText.text = $"カードエピソード最多言及：{maxCount}回";
+                        titleText.text = $"カードエピソードでの言及回数最多：{maxCount}回";
                         infoText.text = $@"{ConstData.characters[card.characterId].namae}のカード
-「{card.prefix}」にて、
-{ConstData.characters[charId].namae}は{ConstData.characters[maxCharId].namae}の名前を合計{maxCount}回呼びました。";
+「{card.prefix}」のエピソードでは、
+{ConstData.characters[charId].namae}は{ConstData.characters[maxCharId].namae}の名前を合計{maxCount}回呼びました";
                         break;
                     case NCSSceneLanguage.English:
-                        titleText.text = $"Most Mentions in a Single Card Story: {maxCount} times";
-                        infoText.text = $@"In {ConstData.characters[card.characterId].namae}'s card
+                        titleText.text = $"Most Mentions in a Single Card Story: {maxCount}";
+                        infoText.text = $@"In {ConstData.characters[card.characterId].namae}'s Card Story
 ""{card.prefix}"",
 {ConstData.characters[charId].namae} mentioned {ConstData.characters[maxCharId].namae} {maxCount} times in total.";
                         break;

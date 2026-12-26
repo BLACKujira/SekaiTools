@@ -42,11 +42,11 @@ namespace SekaiTools.UI.NicknameCountShowcase
                     break;
                 case NCSSceneLanguage.Japanese:
                     totalText += " 回";
-                    txtTitle.text = "呼ばれた：";
+                    txtTitle.text = "言及回数：";
                     break;
                 case NCSSceneLanguage.English:
                     totalText += " times";
-                    txtTitle.text = "Mentions:";
+                    txtTitle.text = "Times Mentioned:";
                     break;
             }
 

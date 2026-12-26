@@ -41,10 +41,10 @@ namespace SekaiTools.UI.NicknameCountShowcase
                     txtTitle.text = "提及占比排行榜";
                     break;
                 case NCSSceneLanguage.Japanese:
-                    txtTitle.text = "言及割合ランキング";
+                    txtTitle.text = "言及率ランキング";
                     break;
                 case NCSSceneLanguage.English:
-                    txtTitle.text = "Mention Ratio Ranking";
+                    txtTitle.text = "Mention Share Ranking";
                     break;
             }
         }

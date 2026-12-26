@@ -123,7 +123,7 @@ namespace SekaiTools.UI.NicknameCountShowcase
             switch (language)
             {
                 case NCSSceneLanguage.Chinese:
-                    txtTitle.text = "贴贴值统计表";
+                    txtTitle.text = "贴贴值排行榜";
                     totalLabel = "合计";
                     break;
                 case NCSSceneLanguage.Japanese:
@@ -131,7 +131,7 @@ namespace SekaiTools.UI.NicknameCountShowcase
                     totalLabel = "合計";
                     break;
                 case NCSSceneLanguage.English:
-                    txtTitle.text = "Closeness Ranking";
+                    txtTitle.text = "Pair Closeness Ranking";
                     totalLabel = "Total";
                     break;
             }

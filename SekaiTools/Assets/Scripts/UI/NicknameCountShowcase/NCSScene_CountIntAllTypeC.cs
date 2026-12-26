@@ -35,10 +35,10 @@ namespace SekaiTools.UI.NicknameCountShowcase
                     totalText = $"共计 {total} 次 ，在 {countData.GetSerifCount(talkerId)} 句台词中";
                     break;
                 case NCSSceneLanguage.Japanese:
-                    totalText = $"全{countData.GetSerifCount(talkerId)}セリフ中、合計{total}回";
+                    totalText = $"全{countData.GetSerifCount(talkerId)}セリフのうち、合計{total}回";
                     break;
                 case NCSSceneLanguage.English:
-                    totalText = $"{total} times total across {countData.GetSerifCount(talkerId)} lines";
+                    totalText = $"A total of {total} mentions across {countData.GetSerifCount(talkerId)} lines";
                     break;
             }
 

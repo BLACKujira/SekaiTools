@@ -136,11 +136,11 @@ namespace SekaiTools.UI.NicknameCountShowcase
                     totalLabel = "相差";
                     break;
                 case NCSSceneLanguage.Japanese:
-                    txtTitle.text = "片思い指数ランキング";
+                    txtTitle.text = "片思い度ランキング";
                     totalLabel = "差";
                     break;
                 case NCSSceneLanguage.English:
-                    txtTitle.text = "Mention Gap Ranking";
+                    txtTitle.text = "One-Sided Mention Ranking";
                     totalLabel = "Difference";
                     break;
             }

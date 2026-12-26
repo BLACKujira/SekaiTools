@@ -68,17 +68,17 @@ namespace SekaiTools.UI.NicknameCountShowcase
                     break;
                 case NCSSceneLanguage.Japanese:
                     string dateJa = lastTimeCount.ToString("yyyy年M月", CultureInfo.InvariantCulture);
-                    titleText.text = $"増加数最多：{maxIncrease}回";
+                    titleText.text = $"言及回数が最も伸びた：{maxIncrease}回";
                     infoText.text = $@"前回の統計（{dateJa}）から現在までに
 {ConstData.characters[charId].namae}が{ConstData.characters[charRId].namae}の名前を呼んだ回数は
-{totalPrev} 回から {totalNow} 回に増加、合計 {totalNow - totalPrev} 回増えました";
+{totalPrev}回から{totalNow}回に増えました（+{totalNow - totalPrev}回）";
                     break;
                 case NCSSceneLanguage.English:
                     string dateEn = lastTimeCount.ToString("MMMM yyyy", CultureInfo.InvariantCulture);
-                    titleText.text = $"Largest Increase: +{maxIncrease} times";
+                    titleText.text = $"Largest Increase: +{maxIncrease}";
                     infoText.text = $@"Since the last count ({dateEn}),
-the number of times {ConstData.characters[charId].namae} mentioned {ConstData.characters[charRId].namae} 
-increased from {totalPrev} to {totalNow}.";
+{ConstData.characters[charId].namae} 's mentions of {ConstData.characters[charRId].namae} 
+ rose from {totalPrev} to {totalNow} (+{totalNow - totalPrev}).";
                     break;
             }
 

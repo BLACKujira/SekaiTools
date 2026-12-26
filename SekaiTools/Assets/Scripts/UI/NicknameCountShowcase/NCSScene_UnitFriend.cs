@@ -69,12 +69,12 @@ namespace SekaiTools.UI.NicknameCountShowcase
                     rectTitle.anchoredPosition = new(0, rectTitle.anchoredPosition.y);
                     break;
                 case NCSSceneLanguage.Japanese:
-                    txtTitle.text = "よく呼ばれる他ユニットメンバー";
-                    rectTitle.anchoredPosition = new(-240, rectTitle.anchoredPosition.y);
+                    txtTitle.text = "他ユニットのメンバーへの言及ランキング";
+                    rectTitle.anchoredPosition = new(-360, rectTitle.anchoredPosition.y);
                     break;
                 case NCSSceneLanguage.English:
-                    txtTitle.text = "Most Mentioned Other-Unit Members";
-                    rectTitle.anchoredPosition = new(-300, rectTitle.anchoredPosition.y);
+                    txtTitle.text = "Most Mentioned Members from Other Units";
+                    rectTitle.anchoredPosition = new(-380, rectTitle.anchoredPosition.y);
                     break;
             }
         }
