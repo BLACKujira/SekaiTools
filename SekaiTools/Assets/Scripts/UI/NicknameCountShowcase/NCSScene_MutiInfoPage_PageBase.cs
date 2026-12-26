@@ -1,4 +1,4 @@
-﻿using SekaiTools.Count;
+using SekaiTools.Count;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -43,7 +43,7 @@ namespace SekaiTools.UI.NicknameCountShowcase
         NicknameCountData nicknameCountData;
         protected NicknameCountData NicknameCountData => nicknameCountData;
 
-        public virtual void Initialize(NicknameCountData nicknameCountData, int charId, NCSPlayerBase player)
+        public virtual void Initialize(NicknameCountData nicknameCountData, int charId, NCSSceneLanguage language, NCSPlayerBase player)
         {
             talkerId = charId;
             this.nicknameCountData = nicknameCountData;

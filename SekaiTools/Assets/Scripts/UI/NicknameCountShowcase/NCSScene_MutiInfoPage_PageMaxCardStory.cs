@@ -1,4 +1,4 @@
-﻿using SekaiTools.Count;
+using SekaiTools.Count;
 using SekaiTools.DecompiledClass;
 using System.Collections.Generic;
 using UnityEngine;
@@ -17,9 +17,9 @@ namespace SekaiTools.UI.NicknameCountShowcase
         public HashSet<string> RequireImageKeys => new HashSet<string>() { requireCardImageKey };
 
         string requireCardImageKey = string.Empty;
-        public override void Initialize(NicknameCountData nicknameCountData, int charId, NCSPlayerBase player)
+        public override void Initialize(NicknameCountData nicknameCountData, int charId, NCSSceneLanguage language, NCSPlayerBase player)
         {
-            base.Initialize(nicknameCountData, charId, player);
+            base.Initialize(nicknameCountData, charId, language, player);
 
             CardStoryInfo maxCardStoryInfo = null;
             int maxCount = 0;
@@ -56,13 +56,30 @@ namespace SekaiTools.UI.NicknameCountShowcase
             }
 
             SetCharRGraphics(maxCharId);
-            titleText.text = $"单次卡面剧情提及最多：{maxCount}次";
 
             if (card != null)
             {
-                infoText.text = $@"在 {ConstData.characters[card.characterId].namae} 的卡片
+                switch (language)
+                {
+                    case NCSSceneLanguage.Chinese:
+                        titleText.text = $"单次卡面剧情提及最多：{maxCount}次";
+                        infoText.text = $@"在 {ConstData.characters[card.characterId].namae} 的卡片
 {card.prefix} 中，
 {ConstData.characters[charId].namae} 一共提到了 {ConstData.characters[maxCharId].namae} {maxCount} 次。";
+                        break;
+                    case NCSSceneLanguage.Japanese:
+                        titleText.text = $"カードエピソード最多言及：{maxCount}回";
+                        infoText.text = $@"{ConstData.characters[card.characterId].namae}のカード
+「{card.prefix}」にて、
+{ConstData.characters[charId].namae}は{ConstData.characters[maxCharId].namae}の名前を合計{maxCount}回呼びました。";
+                        break;
+                    case NCSSceneLanguage.English:
+                        titleText.text = $"Most Mentions in a Single Card Story: {maxCount} times";
+                        infoText.text = $@"In {ConstData.characters[card.characterId].namae}'s card
+""{card.prefix}"",
+{ConstData.characters[charId].namae} mentioned {ConstData.characters[maxCharId].namae} {maxCount} times in total.";
+                        break;
+                }
 
                 string imageKey = $"{card.assetbundleName}_normal";
                 requireCardImageKey = imageKey;

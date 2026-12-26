@@ -1,4 +1,4 @@
-﻿using SekaiTools.Count;
+using SekaiTools.Count;
 using SekaiTools.DecompiledClass;
 using System.Collections.Generic;
 using UnityEngine;
@@ -14,9 +14,9 @@ namespace SekaiTools.UI.NicknameCountShowcase
         public HashSet<string> RequireImageKeys => new HashSet<string>() { requireEvIconKey };
 
         string requireEvIconKey = string.Empty;
-        public override void Initialize(NicknameCountData nicknameCountData, int charId, NCSPlayerBase player)
+        public override void Initialize(NicknameCountData nicknameCountData, int charId, NCSSceneLanguage language, NCSPlayerBase player)
         {
-            base.Initialize(nicknameCountData, charId, player);
+            base.Initialize(nicknameCountData, charId, language, player);
 
             NicknameCountMatrixByEvent nicknameCountMatrixByEvent = nicknameCountData.GetCountMatrixByEvent();
             int maxEventId = 1;
@@ -39,12 +39,32 @@ namespace SekaiTools.UI.NicknameCountShowcase
             MasterEvent masterEvent = Player.events.Length < maxEventId ? null : Player.events[maxEventId - 1];
 
             SetCharRGraphics(maxCharId);
-            titleText.text = $"单次活动提及次数最多：{maxCount}次";
             if (masterEvent != null)
             {
-                infoText.text = $@"在第 {maxEventId} 期活动 
+                switch (language)
+                {
+                    case NCSSceneLanguage.Chinese:
+                        titleText.text = $"单次活动提及次数最多：{maxCount}次";
+                        infoText.text = $@"在第 {maxEventId} 期活动 
 {masterEvent.name} 中，
 {ConstData.characters[charId].namae} 一共提到了 {ConstData.characters[maxCharId].namae} {maxCount} 次。";
+                        break;
+                    case NCSSceneLanguage.Japanese:
+                        titleText.text = $"イベント最多言及：{maxCount}回";
+                        infoText.text = $@"第{maxEventId}回イベント
+「{masterEvent.name}」にて、
+{ConstData.characters[charId].namae}は{ConstData.characters[maxCharId].namae}の名前を合計{maxCount}回呼びました。";
+                        break;
+                    case NCSSceneLanguage.English:
+                        titleText.text = $"Most Mentions in a Single Event: {maxCount} times";
+                        infoText.text = $@"In Event #{maxEventId},
+""{masterEvent.name}"",
+{ConstData.characters[charId].namae} mentioned {ConstData.characters[maxCharId].namae} {maxCount} times in total."; 
+                        break;
+                }
+
+
+
 
                 string imageKey = $"{masterEvent.assetbundleName}_logo";
                 requireEvIconKey = imageKey;

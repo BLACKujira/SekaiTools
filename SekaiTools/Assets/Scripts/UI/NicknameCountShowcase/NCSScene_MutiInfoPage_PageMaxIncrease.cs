@@ -1,5 +1,6 @@
 using SekaiTools.Count;
 using System;
+using System.Globalization;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
@@ -33,9 +34,9 @@ namespace SekaiTools.UI.NicknameCountShowcase
             imgCharR.sprite = imgIconSet.icons[charId];
         }
 
-        public override void Initialize(NicknameCountData nicknameCountData, int charId, NCSPlayerBase player)
+        public override void Initialize(NicknameCountData nicknameCountData, int charId, NCSSceneLanguage language, NCSPlayerBase player)
         {
-            base.Initialize(nicknameCountData, charId, player);
+            base.Initialize(nicknameCountData, charId, language, player);
             int totalNow = 0;
             int totalPrev = 0;
             int maxIncrease = 0;
@@ -55,11 +56,31 @@ namespace SekaiTools.UI.NicknameCountShowcase
                     charRId = i;
                 }
             }
-            titleText.text = $"增长次数最多：{maxIncrease}次";
-            infoText.text =
-                $@"从上次 {lastTimeCount:Y} 统计到现在 
+
+            switch (language)
+            {
+                case NCSSceneLanguage.Chinese:
+                    string dateZh = lastTimeCount.ToString("yyyy年M月", CultureInfo.InvariantCulture);
+                    titleText.text = $"增长次数最多：{maxIncrease}次";
+                    infoText.text = $@"从上次 {dateZh} 统计到现在
 {ConstData.characters[charId].namae} 提到 {ConstData.characters[charRId].namae} 的次数从 {totalPrev} 增长到 {totalNow}
 共增长了 {totalNow - totalPrev} 次";
+                    break;
+                case NCSSceneLanguage.Japanese:
+                    string dateJa = lastTimeCount.ToString("yyyy年M月", CultureInfo.InvariantCulture);
+                    titleText.text = $"増加数最多：{maxIncrease}回";
+                    infoText.text = $@"前回の統計（{dateJa}）から現在までに
+{ConstData.characters[charId].namae}が{ConstData.characters[charRId].namae}の名前を呼んだ回数は
+{totalPrev} 回から {totalNow} 回に増加、合計 {totalNow - totalPrev} 回増えました";
+                    break;
+                case NCSSceneLanguage.English:
+                    string dateEn = lastTimeCount.ToString("MMMM yyyy", CultureInfo.InvariantCulture);
+                    titleText.text = $"Largest Increase: +{maxIncrease} times";
+                    infoText.text = $@"Since the last count ({dateEn}),
+the number of times {ConstData.characters[charId].namae} mentioned {ConstData.characters[charRId].namae} 
+increased from {totalPrev} to {totalNow}.";
+                    break;
+            }
 
             SetCharRGraphics(charRId);
         }

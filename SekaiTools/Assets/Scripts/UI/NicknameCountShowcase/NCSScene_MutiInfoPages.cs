@@ -2,7 +2,6 @@ using SekaiTools.Count;
 using SekaiTools.Spine;
 using SekaiTools.UI.BackGround;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 namespace SekaiTools.UI.NicknameCountShowcase
@@ -28,17 +27,18 @@ namespace SekaiTools.UI.NicknameCountShowcase
             get
             {
                 ConfigUIItem[] configUIItemsBase = new ConfigUIItem[]
-                            {
-                new ConfigUIItem_Float("持续时间","scene",()=>holdTime,(value)=>holdTime = value),
-                new ConfigUIItem_Character("角色","scene",()=>talkerId,(value)=>talkerId = value),
-                new ConfigUIItem_SpineScene("编辑Spine场景","spine",()=>spineScene,(value)=>spineScene = value),
-                new ConfigUIItem_ResetSpineScene("重设Spine场景","spine",ResetSpineScene),
-                new ConfigUIItem_Int("Spine背景部件图层","spine",()=>spineScene.spineLayerID,(value)=>{spineScene.spineLayerID = value; ResetBGPSpine(); })
-                            };
+                 {
+                    new ConfigUIItem_Float("持续时间","scene",()=>holdTime,(value)=>holdTime = value),
+                    new ConfigUIItem_Character("角色","scene",()=>talkerId,(value)=>talkerId = value),
+                    new ConfigUIItem_Enum<NCSSceneLanguage>("语言","scene",()=>language,(value)=>language = value),
+                    new ConfigUIItem_SpineScene("编辑Spine场景","spine",()=>spineScene,(value)=>spineScene = value),
+                    new ConfigUIItem_ResetSpineScene("重设Spine场景","spine",ResetSpineScene),
+                    new ConfigUIItem_Int("Spine背景部件图层","spine",()=>spineScene.spineLayerID,(value)=>{spineScene.spineLayerID = value; ResetBGPSpine(); })
+                 };
                 List<ConfigUIItem> configUIItems = new List<ConfigUIItem>(configUIItemsBase);
                 foreach (var pageBase in pages)
                 {
-                    if(pageBase.ConfigUIItems!=null)
+                    if (pageBase.ConfigUIItems != null)
                         configUIItems.AddRange(pageBase.ConfigUIItems);
                 }
                 return configUIItems.ToArray();
@@ -117,7 +117,7 @@ namespace SekaiTools.UI.NicknameCountShowcase
         {
             foreach (var pageBase in pages)
             {
-                pageBase.Initialize(player.countData, talkerId, player);
+                pageBase.Initialize(player.countData, talkerId, language, player);
             }
             requireImageKeys = new List<string>();
             foreach (var page in pages)

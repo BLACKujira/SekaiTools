@@ -26,6 +26,7 @@ namespace SekaiTools.UI.NicknameCountShowcase
         {
             new ConfigUIItem_Float("持续时间","场景",()=>holdTime,(value)=>holdTime = value),
             new ConfigUIItem_Character("角色","场景",()=>talkerId,(value)=>talkerId = value),
+            new ConfigUIItem_Enum<NCSSceneLanguage>("语言","场景",()=>language,(value)=>language = value),
             new ConfigUIItem_AudioFile("语音","声音",
                 ()=>player.audioData.GetValue(audioClipName),
                 (value)=>
@@ -73,6 +74,7 @@ namespace SekaiTools.UI.NicknameCountShowcase
         {
             Settings settings = JsonUtility.FromJson<Settings>(serializedData);
             holdTime = settings.holdTime;
+            language = settings.language;
             audioClipName = settings.voiceName;
             talkerId = settings.talkerId;
             voiceDelay = settings.voiceDelay;
@@ -95,6 +97,7 @@ namespace SekaiTools.UI.NicknameCountShowcase
         public class Settings
         {
             public float holdTime;
+            public NCSSceneLanguage language;
             public int talkerId;
             public string facialName;
             public string motionName;
@@ -104,6 +107,7 @@ namespace SekaiTools.UI.NicknameCountShowcase
             public Settings(NCSScene_CountIntAllBase nCSScene)
             {
                 holdTime = nCSScene.holdTime;
+                language = nCSScene.language;
                 talkerId = nCSScene.talkerId;
                 facialName = nCSScene.facialName;
                 motionName = nCSScene.motionName;
