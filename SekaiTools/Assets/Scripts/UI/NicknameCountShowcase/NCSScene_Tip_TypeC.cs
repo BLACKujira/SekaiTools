@@ -75,10 +75,10 @@ Live对话、MySEKAI对话、系统语音以及部分特殊剧情。";
                         break;
                     case NCSSceneLanguage.English:
                         rectWindow.sizeDelta = new Vector2(1250, 310);
-                        txtContent.text = @$"Scope: From the game's launch through Event #{ev.id} (""{name}""), 
+                        txtContent.text = @$"Scope: From the game's launch through Event #{ev.id} (""{ev.name}""), 
 including Unit Stories, Event Stories (excluding Memories Events), 
 Area Conversations, Card Stories, Virtual Live Conversations, 
-My SEKAI Conversations, System Voice Lines, and certain Special Stories.";
+MySEKAI Conversations, System Voice, and certain special stories.";
                         txtTip.text = "※ Results may contain minor inaccuracies";
                         txtContent.fontSize = 26;
                         break;

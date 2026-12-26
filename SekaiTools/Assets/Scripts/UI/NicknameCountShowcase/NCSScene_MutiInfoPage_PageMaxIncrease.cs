@@ -75,10 +75,10 @@ namespace SekaiTools.UI.NicknameCountShowcase
                     break;
                 case NCSSceneLanguage.English:
                     string dateEn = lastTimeCount.ToString("MMMM yyyy", CultureInfo.InvariantCulture);
-                    titleText.text = $"Largest Increase: +{maxIncrease}";
+                    titleText.text = $"Largest Increase: +{maxIncrease} mentions";
                     infoText.text = $@"Since the last count ({dateEn}),
-{ConstData.characters[charId].namae} 's mentions of {ConstData.characters[charRId].namae} 
- rose from {totalPrev} to {totalNow} (+{totalNow - totalPrev}).";
+{ConstData.characters[charId].namae}'s mentions of {ConstData.characters[charRId].namae} 
+rose from {totalPrev} to {totalNow} (+{totalNow - totalPrev}).";
                     break;
             }
 
