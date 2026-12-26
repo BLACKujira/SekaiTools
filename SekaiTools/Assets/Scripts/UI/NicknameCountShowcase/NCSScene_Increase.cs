@@ -1,7 +1,9 @@
 using SekaiTools.Count;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace SekaiTools.UI.NicknameCountShowcase
 {
@@ -9,12 +11,14 @@ namespace SekaiTools.UI.NicknameCountShowcase
     {
         [Header("Components")]
         public NCSScene_Increase_Item[] items = new NCSScene_Increase_Item[20];
+        public Text txtTitle;
 
         public override ConfigUIItem[] configUIItems => new ConfigUIItem[]
-            {
-                new ConfigUIItem_Float("持续时间","scene",()=>holdTime,(value)=>holdTime = value),
-                new ConfigUIItem_DateTime("上次统计时间","increase",()=>lastTimeCount,value=>lastTimeCount = value)
-            };
+        {
+            new ConfigUIItem_Float("持续时间","scene",()=>holdTime,(value)=>holdTime = value),
+            new ConfigUIItem_DateTime("上次统计时间","increase",()=>lastTimeCount,value=>lastTimeCount = value),
+            new ConfigUIItem_Enum<NCSSceneLanguage>("语言","scene",()=>language,(value)=>language = value)
+        };
 
         public override string Information => $"上次统计时间 {lastTimeCount:D} , " + base.Information;
 
@@ -44,6 +48,22 @@ namespace SekaiTools.UI.NicknameCountShowcase
                 NCSScene_Increase_Item nCSScene_Increase_Item = items[i];
                 nCSScene_Increase_Item.SetData(sortItem.talkerId, sortItem.nameId, sortItem.countNow, sortItem.countLastTime);
             }
+
+            switch (language)
+            {
+                case NCSSceneLanguage.Chinese:
+                    string dateZh = lastTimeCount.ToString("yyyy年M月", CultureInfo.InvariantCulture);
+                    txtTitle.text = $"增长次数排行榜（从{dateZh}至今）";
+                    break;
+                case NCSSceneLanguage.Japanese:
+                    string dateJa = lastTimeCount.ToString("yyyy年M月", CultureInfo.InvariantCulture);
+                    txtTitle.text = $"増加数ランキング（{dateJa}から）";
+                    break;
+                case NCSSceneLanguage.English:
+                    string dateEn = lastTimeCount.ToString("MMMM yyyy", CultureInfo.InvariantCulture);
+                    txtTitle.text = $"Mention Increase Ranking (from {dateEn})";
+                    break;
+            }
         }
         class SortItem
         {
@@ -52,6 +72,8 @@ namespace SekaiTools.UI.NicknameCountShowcase
             public int countNow;
             public int countLastTime;
 
+            public float Increase => countNow - countLastTime;
+
             public SortItem(int talkerId, int nameId, int countNow, int countLastTime)
             {
                 this.talkerId = talkerId;
@@ -59,9 +81,6 @@ namespace SekaiTools.UI.NicknameCountShowcase
                 this.countNow = countNow;
                 this.countLastTime = countLastTime;
             }
-
-            public float Increase => countNow - countLastTime;
         }
-
     }
 }

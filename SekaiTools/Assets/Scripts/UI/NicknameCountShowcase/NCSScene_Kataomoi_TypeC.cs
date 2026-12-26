@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace SekaiTools.UI.NicknameCountShowcase
 {
@@ -46,6 +47,7 @@ namespace SekaiTools.UI.NicknameCountShowcase
         [Header("Components")]
         public NCSScene_Pair_TypeC_Item[] items = new NCSScene_Pair_TypeC_Item[20];
         public RectTransform scrollContent;
+        public Text txtTitle;
         [Header("Settings")]
         public float scrollSpeed = 35f;
         public float moveScrollAfter = 3;
@@ -54,9 +56,10 @@ namespace SekaiTools.UI.NicknameCountShowcase
 
         public override ConfigUIItem[] configUIItems => new ConfigUIItem[]
         {
-            new ConfigUIItem_Float("持续时间","scene",()=>holdTime,(value)=>holdTime = value),
-            new ConfigUIItem_Float("卷轴速度","场景",() => scrollSpeed, x => scrollSpeed = x),
-            new ConfigUIItem_Float("卷轴移动延迟","场景",() => moveScrollAfter, x => moveScrollAfter = x),
+            new ConfigUIItem_Float("持续时间","场景",()=>holdTime,(value)=>holdTime = value),
+            new ConfigUIItem_Float("卷轴速度","卷轴",() => scrollSpeed, x => scrollSpeed = x),
+            new ConfigUIItem_Float("卷轴移动延迟","卷轴",() => moveScrollAfter, x => moveScrollAfter = x),
+            new ConfigUIItem_Enum<NCSSceneLanguage>("语言","场景",()=>language,(value)=>language = value),
         };
 
         private void Awake()
@@ -124,11 +127,28 @@ namespace SekaiTools.UI.NicknameCountShowcase
             }
 
             results.Sort((x, y) => -x.Difference.CompareTo(y.Difference));
+            string totalLabel = null;
+
+            switch (language)
+            {
+                case NCSSceneLanguage.Chinese:
+                    txtTitle.text = "届不到值排行榜";
+                    totalLabel = "相差";
+                    break;
+                case NCSSceneLanguage.Japanese:
+                    txtTitle.text = "片思い指数ランキング";
+                    totalLabel = "差";
+                    break;
+                case NCSSceneLanguage.English:
+                    txtTitle.text = "Mention Gap Ranking";
+                    totalLabel = "Difference";
+                    break;
+            }
 
             for (int i = 0; i < items.Length; i++)
             {
                 var result = results[i];
-                items[i].SetData(i + 1, result.idA, result.idB, $"{result.percentA:0.00%}", $"{result.percentB:0.00%}", $"相差\n{result.Difference:0.00%}");
+                items[i].SetData(i + 1, result.idA, result.idB, $"{result.percentA:0.00%}", $"{result.percentB:0.00%}", $"{totalLabel}\n{result.Difference:0.00%}");
             }
         }
 

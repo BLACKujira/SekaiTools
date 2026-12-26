@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace SekaiTools.UI.NicknameCountShowcase
 {
@@ -45,6 +46,7 @@ namespace SekaiTools.UI.NicknameCountShowcase
         [Header("Components")]
         public NCSScene_Pair_TypeC_Item[] items = new NCSScene_Pair_TypeC_Item[20];
         public RectTransform scrollContent;
+        public Text txtTitle;
         [Header("Settings")]
         public float scrollSpeed = 35f;
         public float moveScrollAfter = 3;
@@ -53,9 +55,10 @@ namespace SekaiTools.UI.NicknameCountShowcase
 
         public override ConfigUIItem[] configUIItems => new ConfigUIItem[]
         {
-            new ConfigUIItem_Float("持续时间","scene",()=>holdTime,(value)=>holdTime = value),
-            new ConfigUIItem_Float("卷轴速度","场景",() => scrollSpeed, x => scrollSpeed = x),
-            new ConfigUIItem_Float("卷轴移动延迟","场景",() => moveScrollAfter, x => moveScrollAfter = x),
+            new ConfigUIItem_Float("持续时间","场景",()=>holdTime,(value)=>holdTime = value),
+            new ConfigUIItem_Float("卷轴速度","卷轴",() => scrollSpeed, x => scrollSpeed = x),
+            new ConfigUIItem_Float("卷轴移动延迟","卷轴",() => moveScrollAfter, x => moveScrollAfter = x),
+            new ConfigUIItem_Enum<NCSSceneLanguage>("语言","场景",()=>language,(value)=>language = value),
         };
 
         private void Awake()
@@ -115,12 +118,29 @@ namespace SekaiTools.UI.NicknameCountShowcase
             }
 
             results.Sort((x, y) => -x.Total.CompareTo(y.Total));
+            string totalLabel = null;
+
+            switch (language)
+            {
+                case NCSSceneLanguage.Chinese:
+                    txtTitle.text = "贴贴值统计表";
+                    totalLabel = "合计";
+                    break;
+                case NCSSceneLanguage.Japanese:
+                    txtTitle.text = "てぇてぇ度ランキング";
+                    totalLabel = "合計";
+                    break;
+                case NCSSceneLanguage.English:
+                    txtTitle.text = "Closeness Ranking";
+                    totalLabel = "Total";
+                    break;
+            }
 
             for (int i = 0; i < items.Length; i++)
             {
                 var result = results[i];
                 result.Sort();
-                items[i].SetData(i + 1, result.idA, result.idB, result.countA.ToString(), result.countB.ToString(), $"合计\n{result.Total}");
+                items[i].SetData(i + 1, result.idA, result.idB, result.countA.ToString(), result.countB.ToString(), $"{totalLabel}\n{result.Total}");
             }
         }
 

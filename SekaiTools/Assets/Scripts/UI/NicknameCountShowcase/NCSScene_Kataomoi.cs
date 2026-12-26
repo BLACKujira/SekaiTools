@@ -1,11 +1,13 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace SekaiTools.UI.NicknameCountShowcase
 {
     public class NCSScene_Kataomoi : NCSScene
     {
+        [Header("Components")]
         public NCSScene_Kataomoi_Item[] items = new NCSScene_Kataomoi_Item[20];
 
         public override void Refresh()
