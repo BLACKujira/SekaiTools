@@ -94,6 +94,7 @@ MySEKAI Conversations, System Voice, and certain special stories.";
         {
             Settings settings = JsonUtility.FromJson<Settings>(serializedData);
             holdTime = settings.holdTime;
+            language = settings.language;
             requireEvIconKey = settings.evImageKey;
         }
 
@@ -106,11 +107,13 @@ MySEKAI Conversations, System Voice, and certain special stories.";
         public class Settings
         {
             public float holdTime;
+            public NCSSceneLanguage language;
             public string evImageKey;
 
             public Settings(NCSScene_Tip_TypeC nCSScene_Tip)
             {
                 holdTime = nCSScene_Tip.holdTime;
+                language = nCSScene_Tip.language;
                 evImageKey = nCSScene_Tip.requireEvIconKey;
             }
         }

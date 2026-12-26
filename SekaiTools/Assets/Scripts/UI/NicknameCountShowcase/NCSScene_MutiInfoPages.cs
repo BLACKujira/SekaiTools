@@ -59,6 +59,7 @@ namespace SekaiTools.UI.NicknameCountShowcase
         {
             Settings settings = JsonUtility.FromJson<Settings>(serializedData);
             this.holdTime = settings.holdTime;
+            this.language = settings.language;
             this.talkerId = settings.talkerId;
             this.spineScene = settings.spineScene;
             this.requireImageKeys = settings.requireImageKeys;
@@ -166,6 +167,7 @@ namespace SekaiTools.UI.NicknameCountShowcase
         public class Settings
         {
             public float holdTime;
+            public NCSSceneLanguage language;
             public int talkerId;
             public SpineScene spineScene;
             public List<string> requireImageKeys;
@@ -173,6 +175,7 @@ namespace SekaiTools.UI.NicknameCountShowcase
             public Settings(NCSScene_MutiInfoPages nCSScene_MutiInfoPages)
             {
                 holdTime = nCSScene_MutiInfoPages.holdTime;
+                language = nCSScene_MutiInfoPages.language;
                 talkerId = nCSScene_MutiInfoPages.talkerId;
                 spineScene = nCSScene_MutiInfoPages.spineScene;
                 requireImageKeys = nCSScene_MutiInfoPages.requireImageKeys;

@@ -40,6 +40,7 @@ namespace SekaiTools.UI.NicknameCountShowcase
         private class Settings
         {
             public float holdTime;
+            public NCSSceneLanguage language;
             public float scrollSpeed;
             public float moveScrollAfter;
         }
@@ -72,6 +73,7 @@ namespace SekaiTools.UI.NicknameCountShowcase
             Settings settings = new()
             {
                 holdTime = holdTime,
+                language = language,
                 scrollSpeed = scrollSpeed,
                 moveScrollAfter = moveScrollAfter
             };
@@ -84,6 +86,7 @@ namespace SekaiTools.UI.NicknameCountShowcase
             {
                 Settings settings = JsonUtility.FromJson<Settings>(serializedData);
                 holdTime = settings.holdTime;
+                language = settings.language;
                 scrollSpeed = settings.scrollSpeed;
                 moveScrollAfter = settings.moveScrollAfter;
             }
