@@ -55,8 +55,8 @@ namespace SekaiTools.UI.NicknameCountShowcase
                     break;
                 case NCSSceneLanguage.English:
                     titleText.text = $"Most Mentions: {maxCount}";
-                    infoText.text = $@"Across {ConstData.characters[charId].namae}'s {serifCount} lines,
-{ConstData.characters[charRId].namae} is mentioned in {maxCount} lines in total ({percent * 100:0.00}%).
+                    infoText.text = $@"Across {ConstData.GetNamaeRomaji(charId)}'s {serifCount} lines,
+{ConstData.GetNamaeRomaji(charRId)} is mentioned in {maxCount} lines in total.
 That's once every {1 / percent:0.#} lines on average.";
                     break;
             }

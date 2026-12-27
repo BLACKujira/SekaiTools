@@ -59,7 +59,7 @@ namespace SekaiTools.UI.NicknameCountShowcase
                         titleText.text = $"Most Mentions in a Single Event: {maxCount}";
                         infoText.text = $@"In Event #{maxEventId}
 ""{masterEvent.name}"",
-{ConstData.characters[charId].namae} mentioned {ConstData.characters[maxCharId].namae} {maxCount} times in total."; 
+{ConstData.GetNamaeRomaji(charId)} mentioned {ConstData.GetNamaeRomaji(maxCharId)} {maxCount} times in total."; 
                         break;
                 }
 

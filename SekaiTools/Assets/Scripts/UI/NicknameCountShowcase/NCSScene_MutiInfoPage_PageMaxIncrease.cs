@@ -77,7 +77,7 @@ namespace SekaiTools.UI.NicknameCountShowcase
                     string dateEn = lastTimeCount.ToString("MMMM yyyy", CultureInfo.InvariantCulture);
                     titleText.text = $"Largest Increase: +{maxIncrease} mentions";
                     infoText.text = $@"Since the last count ({dateEn}),
-{ConstData.characters[charId].namae}'s mentions of {ConstData.characters[charRId].namae} 
+{ConstData.GetNamaeRomaji(charId)}'s mentions of {ConstData.GetNamaeRomaji(charRId)} 
 rose from {totalPrev} to {totalNow} (+{totalNow - totalPrev}).";
                     break;
             }

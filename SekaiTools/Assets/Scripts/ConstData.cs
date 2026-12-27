@@ -278,9 +278,9 @@ namespace SekaiTools
             if (nameArray[0].Length != 6) return null;
             if (!int.TryParse(nameArray[0].Substring(0, 3), out int charId)) return null;
             if (!int.TryParse(nameArray[0].Substring(3, 3), out int cardId)) return null;
-            if (nameArray[1].Length != characterNames_Roman[charId].Length + 2) return null;
-            if (!nameArray[1].StartsWith(characterNames_Roman[charId])) return null;
-            if (!int.TryParse(nameArray[1].Substring(characterNames_Roman[charId].Length), out int chapter)) return null;
+            if (nameArray[1].Length != characterNames_Romaji[charId].Length + 2) return null;
+            if (!nameArray[1].StartsWith(characterNames_Romaji[charId])) return null;
+            if (!int.TryParse(nameArray[1].Substring(characterNames_Romaji[charId].Length), out int chapter)) return null;
             return new CardStoryInfo(charId, cardId, chapter);
         }
         public static UnitStoryInfo IsUnitStory(string name)
@@ -329,7 +329,7 @@ namespace SekaiTools
             return null;
         }
 
-        public static readonly string[] characterNames_Roman =
+        public static readonly string[] characterNames_Romaji =
         {
             null,
             "ichika","saki","honami","shiho",
@@ -552,6 +552,19 @@ namespace SekaiTools
             {
                 charAID = ConstData.GetUnitVirtualSinger(charAID, ConstData.characters[charBID].unit);
             }
+        }
+
+        public static string GetNamaeRomaji(int characterId)
+        {
+            if (characterId <= 0 || characterId >= characterNames_Romaji.Length)
+                return null;
+
+            string name = characterNames_Romaji[characterId];
+
+            if (characterId <= 24)
+                return char.ToUpper(name[0]) + name.Substring(1);
+
+            return name.ToUpper();
         }
     }
 

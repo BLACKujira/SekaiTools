@@ -77,7 +77,7 @@ namespace SekaiTools.UI.NicknameCountShowcase
                         titleText.text = $"Most Mentions in a Single Card Story: {maxCount}";
                         infoText.text = $@"In {ConstData.characters[card.characterId].namae}'s Card Story
 ""{card.prefix}"",
-{ConstData.characters[charId].namae} mentioned {ConstData.characters[maxCharId].namae} {maxCount} times in total.";
+{ConstData.GetNamaeRomaji(charId)} mentioned {ConstData.GetNamaeRomaji(maxCharId)} {maxCount} times in total.";
                         break;
                 }
 
