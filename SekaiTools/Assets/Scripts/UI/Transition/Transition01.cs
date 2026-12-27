@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -15,6 +15,7 @@ namespace SekaiTools.UI.Transition
         public GameObject triBurstPrefab;
         public Image whiteImagePrefab;
         public RawImage transitionImagePrefab;
+        public AudioSource audioSource;
 
         public BackGroundController BackGroundController { get => BackGroundController.backGroundController; }
         protected List<GameObject> transitionObjects = new List<GameObject>();
@@ -56,6 +57,7 @@ namespace SekaiTools.UI.Transition
             }
             transitionObjects.Add(transitionObject);
 
+            audioSource.Play();
             RawImage transitionImage = Instantiate(transitionImagePrefab, targetTransform);
 
             Image whiteImage = Instantiate(whiteImagePrefab, targetTransform);

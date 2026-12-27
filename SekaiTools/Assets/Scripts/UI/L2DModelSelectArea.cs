@@ -1,3 +1,4 @@
+using SekaiTools.Live2D;
 using SekaiTools.UI.L2DModelSelect;
 using System.Collections;
 using System.Collections.Generic;
@@ -11,6 +12,7 @@ namespace SekaiTools.UI
         public enum StatusEnum { Ready, MissingModel, MissingAnimationSet }
 
         public UniversalGenerator universalGenerator;
+
         List<L2DModelSelectArea_Item> items = new List<L2DModelSelectArea_Item>();
 
         public StatusEnum Status
@@ -58,6 +60,18 @@ namespace SekaiTools.UI
         {
             universalGenerator.ClearItems();
             items = new List<L2DModelSelectArea_Item>();
+        }
+    
+        public void TrySetV2Models()
+        {
+            foreach (var item in items)
+            {
+                SelectedModelInfo selectedModelInfo = L2DModelLoader.GetV2Model(item.Settings.characterId);
+                if(selectedModelInfo.Valid)
+                {
+                    item.SelectedModel = selectedModelInfo;
+                }
+            }
         }
     }
 

@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using SekaiTools.Live2D;
@@ -71,6 +71,8 @@ namespace SekaiTools.UI.L2DModelSelect
     {
         public string modelName;
         public string animationSet;
+
+        public bool Valid => !string.IsNullOrEmpty(modelName) && !string.IsNullOrEmpty(animationSet);
 
         public SelectedModelInfo(string modelName, string animationSet)
         {

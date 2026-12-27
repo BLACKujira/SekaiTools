@@ -1,4 +1,4 @@
-﻿using Live2D.Cubism.Framework.Json;
+using Live2D.Cubism.Framework.Json;
 using Live2D.Cubism.Rendering;
 using System.Collections;
 using System.Windows.Forms;
@@ -194,6 +194,41 @@ namespace SekaiTools.Live2D
                 foreach (var modelName in ModelList)
                 {
                     if (ConstData.IsLive2DModelOfCharacter(modelName,false) == characterId)
+                    {
+                        selectedModel = modelName;
+                        break;
+                    }
+                }
+            }
+
+            if (string.IsNullOrEmpty(selectedModel))
+                return SelectedModelInfo.Empty;
+
+            L2DAnimationSet l2DAnimationSet = InbuiltAnimationSet.GetAnimationSetByModelName(selectedModel);
+            if (!l2DAnimationSet)
+                return SelectedModelInfo.Empty;
+
+            return new SelectedModelInfo(selectedModel, l2DAnimationSet.name);
+        }
+    
+        public static SelectedModelInfo GetV2Model(int characterId)
+        {
+            string selectedModel = null;
+
+            foreach (var modelName in ModelList)
+            {
+                if (modelName.StartsWith("v2_") && ConstData.IsLive2DModelOfCharacter(modelName) == characterId)
+                {
+                    selectedModel = modelName;
+                    break;
+                }
+            }
+
+            if (characterId >= 27 && characterId <= 56)
+            {
+                foreach (var modelName in ModelList)
+                {
+                    if (modelName.StartsWith("v2_") && ConstData.IsLive2DModelOfCharacter(modelName, false) == characterId)
                     {
                         selectedModel = modelName;
                         break;

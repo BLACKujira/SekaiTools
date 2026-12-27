@@ -1,4 +1,4 @@
-﻿using SekaiTools.Live2D;
+using SekaiTools.Live2D;
 using SekaiTools.UI.L2DModelSelect;
 using UnityEngine;
 using UnityEngine.UI;
@@ -24,7 +24,18 @@ namespace SekaiTools.UI
         public L2DModelSelectArea_ItemSettings Settings => settings;
         public string Key => settings.key;
         SelectedModelInfo selectedModel = new SelectedModelInfo(null,null);
-        public SelectedModelInfo SelectedModel => selectedModel;
+        public SelectedModelInfo SelectedModel
+        {
+            get
+            {
+                return selectedModel;
+            }
+            set
+            {
+                selectedModel = value;
+                RefreshModelInfo();
+            }
+        }
 
         public void Initialize(L2DModelSelectArea_ItemSettings settings)
         {
