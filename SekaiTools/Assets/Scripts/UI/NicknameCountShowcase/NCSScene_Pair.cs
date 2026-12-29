@@ -1,10 +1,14 @@
 using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
 
 namespace SekaiTools.UI.NicknameCountShowcase
 {
     public class NCSScene_Pair : NCSScene
     {
+        [Header("Components")]
         public NCSScene_Pair_Item[] items = new NCSScene_Pair_Item[20];
+        public Text txtTitle;
 
         public override void Refresh()
         {
@@ -26,6 +30,19 @@ namespace SekaiTools.UI.NicknameCountShowcase
                 SortItem sortItem = sortItems[i];
                 sortItem.Sort();
                 items[i].SetData(sortItem.idA, sortItem.idB, sortItem.countA, sortItem.countB);
+            }
+
+            switch (language)
+            {
+                case NCSSceneLanguage.Chinese:
+                    txtTitle.text = "贴贴值排行榜";
+                    break;
+                case NCSSceneLanguage.Japanese:
+                    txtTitle.text = "てぇてぇ度ランキング";
+                    break;
+                case NCSSceneLanguage.English:
+                    txtTitle.text = "Pair Closeness Ranking";
+                    break;
             }
         }
 

@@ -9,6 +9,7 @@ namespace SekaiTools.UI.NicknameCountShowcase
     {
         [Header("Components")]
         public NCSScene_Kataomoi_Item[] items = new NCSScene_Kataomoi_Item[20];
+        public Text txtTitle;
 
         public override void Refresh()
         {
@@ -37,6 +38,19 @@ namespace SekaiTools.UI.NicknameCountShowcase
             {
                 SortItem sortItem = sortItems[i];
                 items[i].SetData(sortItem.idA, sortItem.idB, sortItem.percentA, sortItem.percentB);
+            }
+
+            switch (language)
+            {
+                case NCSSceneLanguage.Chinese:
+                    txtTitle.text = "届不到值排行榜";
+                    break;
+                case NCSSceneLanguage.Japanese:
+                    txtTitle.text = "片思い度ランキング";
+                    break;
+                case NCSSceneLanguage.English:
+                    txtTitle.text = "One-Sided Mention Ranking";
+                    break;
             }
         }
 

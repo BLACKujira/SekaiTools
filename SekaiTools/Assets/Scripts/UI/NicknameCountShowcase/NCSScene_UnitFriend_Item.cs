@@ -45,8 +45,7 @@ namespace SekaiTools.UI.NicknameCountShowcase
                     txtTitle.text = "言及回数：";
                     break;
                 case NCSSceneLanguage.English:
-                    totalText += " times";
-                    txtTitle.text = "Times Mentioned:";
+                    txtTitle.text = "Total:";
                     break;
             }
 
